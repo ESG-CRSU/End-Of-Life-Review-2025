@@ -3,3 +3,67 @@ title: "Review Level Exploratory Analysis"
 format: html
 ---
 
+``` {r}
+library(knitr)
+library(dplyr)
+library(kableExtra)
+library(ggplot2)
+```
+
+## Load Data
+
+``` {r Load Data}
+Data <- read.csv("Data Clean.csv")
+```
+
+# Condition Groups of Interest
+
+``` {r Condition Groups}
+Data$Condition.group.of.interest %>%
+    table() %>%
+    kbl(col.names = c("Condition Group", "Frequency")) %>%
+    kable_minimal()
+
+ggplot(Data, aes(x = Condition.group.of.interest)) + geom_histogram(stat = "count") + theme_bw()
+```
+
+
+```{r}
+start <- match("Australia..n.", names(Data))
+end   <- match("Other..n.", names(Data))
+cols  <- names(Data)[seq(start, end)]
+
+m <- matrix(NA, nrow = 1 , ncol = length(cols))
+
+
+CountryCount <- data.frame(t(m))
+CountryCount$Country <- names(Data[cols])
+colnames(CountryCount) <- c("Frequency","Country")
+
+
+for (i in 1:length(cols)) {
+    CountryCount[i,1] <- sum(Data[cols][i], na.rm = TRUE)
+}
+
+CountryCount <- CountryCount %>% arrange(Frequency)
+
+CountryCount %>%
+    kbl() %>%
+    kable_minimal()
+
+ggplot(CountryCount, aes(x = reorder(Country, Frequency), y = Frequency)) + geom_col() + theme_bw()
+```
+
+
+```{r}
+Data2 <- Data %>% mutate(id = row_number())
+
+ggplot(Data2, aes(y = id)) +
+  geom_segment(aes(x = start.year, 
+                   xend = finish.year, 
+                   yend = id)) +
+  labs(x = "Year", y = NULL) +
+  theme_bw() +
+    xlim(1950, 2030) +
+    ylim(1,25)
+```

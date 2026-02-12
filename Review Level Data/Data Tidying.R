@@ -35,9 +35,10 @@ Data[Data == "n/r" |
 
 # fill in inception
 Data$`start year`[is.na(Data$`start year`) & !is.na(Data$`finish year`)] <- "inception"
+Data$`start year`[Data$`start year` == "inception"] <- 1950
 
 # Regex to only include numbers
-Data$`finish year` %>% gsub("[^0-9]", "", Data$`finish year`)
+Data$`finish year` <- gsub("[^0-9]", "", Data$`finish year`)
 
 #
 Data$`Number of studies in the review`[Data$`Number of studies in the review`=="37 / 26"] <- 37
