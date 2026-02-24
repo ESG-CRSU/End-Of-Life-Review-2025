@@ -1,6 +1,8 @@
 ---
 title: "Review Level Exploratory Analysis"
 format: html
+execute:
+    warning: false
 ---
 
 ``` {r}
@@ -8,6 +10,7 @@ library(knitr)
 library(dplyr)
 library(kableExtra)
 library(ggplot2)
+library(stringr)
 ```
 
 ## Load Data
@@ -66,4 +69,79 @@ ggplot(Data2, aes(y = id)) +
   theme_bw() +
     xlim(1950, 2030) +
     ylim(1,25)
+```
+
+```{r}
+start <- match("Home.Community", names(Data))
+end   <- match("Other", names(Data))
+cols  <- names(Data)[seq(start, end)]
+
+m <- matrix(NA, nrow = 1 , ncol = length(cols))
+
+
+SettingCount <- data.frame(t(m))
+SettingCount$Setting <- names(Data[cols])
+colnames(SettingCount) <- c("Frequency","Setting")
+
+
+for (i in 1:length(cols)) {
+    SettingCount[i,1] <- sum(Data[cols][i], na.rm = TRUE)
+}
+
+SettingCount <- SettingCount %>% arrange(Frequency)
+
+SettingCount %>%
+    kbl() %>%
+    kable_minimal()
+
+ggplot(SettingCount, aes(x = reorder(Setting, Frequency), y = Frequency)) + geom_col() + theme_bw()
+```
+
+
+```{r}
+ModelData <- subset(Data, select = c(Study.first.author...year.,
+                                    Number.of.studies.in.the.review,
+                                    Total.number.of.models.in.review,
+                                    Number.of.models.in.review.with.1.to.6.month.mortality.data,
+                                    Number.of.models.in.review.with.6..to.12.mth.mortality.data
+                                    ))
+
+
+ModelSummaryStats <- c("Means",
+                    round(summary(ModelData$Number.of.studies.in.the.review)[4], 2),
+                    round(summary(ModelData$Total.number.of.models.in.review)[4], 2),
+                    round(summary(ModelData$Number.of.models.in.review.with.1.to.6.month.mortality.data)[4], 2),
+                    round(summary(ModelData$Number.of.models.in.review.with.6..to.12.mth.mortality.data)[4], 2)
+                    )
+
+ModelData <- rbind(ModelData, ModelSummaryStats)
+
+ModelData %>%
+    kbl(col.names = c("Review", "No. Studies", "No. Models in Review", "No. Models 1-6 Month Mortality Data", "No. Models 6-12 Month Mortality Data")) %>%
+    kable_minimal()
+
+```
+
+
+```{r}
+
+SampleSizes <- Data$range.of.Sample.sizes...all.studies.in.the.review
+
+SS <- data.frame(matrix(NA, ncol = 0, nrow = nrow(Data)))
+
+SS$Review <- Data$Study.first.author...year.
+SS$Lower <- as.numeric(str_extract(SampleSizes, "^\\d+"))
+SS$Higher <- as.numeric(str_extract(SampleSizes, "\\d+$"))
+
+SS %>% 
+    kbl(col.names = c("Review Author", "Lower Sample Limit", "Higher Sample Limit")) %>%
+    kable_minimal()
+```
+
+
+```{r}
+Data$ROBIS.Score...fill.in.ROBIS.template. %>%
+    table() %>%
+    kbl(col.names = c("ROBIS score", "Frequency")) %>%
+    kable_minimal()
 ```

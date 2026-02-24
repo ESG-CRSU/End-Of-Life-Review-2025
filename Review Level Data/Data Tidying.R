@@ -1,5 +1,6 @@
-library("readxl")
-library("dplyr")
+library(readxl)
+library(dplyr)
+library(stringr)
 
 # Read data
 
@@ -58,5 +59,11 @@ end   <- match("Other", names(Data))
 cols  <- names(Data)[seq(start, end)]
 
 Data[cols][is.na(Data[cols])] <- 0
+
+# reformat sample sizes
+range_regex <- "\\d[\\d,]*\\s*[–—-]+\\s*\\d[\\d,]*"
+Data$`range of Sample sizes - all studies in the review` <- str_extract(Data$`range of Sample sizes - all studies in the review`, range_regex)
+Data$`range of Sample sizes - all studies in the review` <- str_replace_all(Data$`range of Sample sizes - all studies in the review`, ",", "")
+
 
 write.csv(Data, "Data Clean.csv")
