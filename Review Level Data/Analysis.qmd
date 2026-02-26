@@ -24,10 +24,12 @@ Data <- read.csv("Data Clean.csv")
 ``` {r Condition Groups}
 Data$Condition.group.of.interest %>%
     table() %>%
-    kbl(col.names = c("Condition Group", "Frequency")) %>%
+    kbl(col.names = c("Condition Group", "Number of reviews")) %>%
     kable_minimal()
 
-ggplot(Data, aes(x = Condition.group.of.interest)) + geom_histogram(stat = "count") + theme_bw()
+ggplot(Data, aes(x = Condition.group.of.interest)) + geom_histogram(stat = "count") +
+     ylab("Number of reviews") + 
+     theme_bw()
 ```
 
 
@@ -51,10 +53,14 @@ for (i in 1:length(cols)) {
 CountryCount <- CountryCount %>% arrange(Frequency)
 
 CountryCount %>%
-    kbl() %>%
+    kbl(col.names = c("Number of studies from country included", "Country")) %>%
     kable_minimal()
 
-ggplot(CountryCount, aes(x = reorder(Country, Frequency), y = Frequency)) + geom_col() + theme_bw()
+ggplot(CountryCount, aes(x = reorder(Country, Frequency), y = Frequency)) +
+     geom_col() +
+     xlab("Countries") +
+     ylab("Number of studies included from country") +
+     theme_bw()
 ```
 
 
@@ -65,10 +71,12 @@ ggplot(Data2, aes(y = id)) +
   geom_segment(aes(x = start.year, 
                    xend = finish.year, 
                    yend = id)) +
-  labs(x = "Year", y = NULL) +
+  labs(x = "Search Dates(Year)", y = "Reviews") +
   theme_bw() +
     xlim(1950, 2030) +
-    ylim(1,25)
+    ylim(1,25) + 
+    theme(axis.ticks.y = element_blank(),
+          axis.text.y = element_blank())
 ```
 
 ```{r}
@@ -91,10 +99,13 @@ for (i in 1:length(cols)) {
 SettingCount <- SettingCount %>% arrange(Frequency)
 
 SettingCount %>%
-    kbl() %>%
+    kbl(col.names = c("Number of studies with setting included", "Setting")) %>%
     kable_minimal()
 
-ggplot(SettingCount, aes(x = reorder(Setting, Frequency), y = Frequency)) + geom_col() + theme_bw()
+ggplot(SettingCount, aes(x = reorder(Setting, Frequency), y = Frequency)) + geom_col() +
+    ylab("Study setting") +
+    xlab("Setting") +
+    theme_bw()
 ```
 
 
@@ -142,6 +153,6 @@ SS %>%
 ```{r}
 Data$ROBIS.Score...fill.in.ROBIS.template. %>%
     table() %>%
-    kbl(col.names = c("ROBIS score", "Frequency")) %>%
+    kbl(col.names = c("ROBIS score", "Number of Reviews")) %>%
     kable_minimal()
 ```
