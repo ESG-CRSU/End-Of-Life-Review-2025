@@ -1,8 +1,8 @@
 ---
 title: "Review Level Exploratory Analysis"
 format: 
+    pdf: default
     html: default
-
 execute:
     warning: false
 ---
