@@ -1,6 +1,7 @@
 library(readxl)
 library(dplyr)
 library(tidyr)
+library(stringr)
 
 # load data
 raw_data <- read_excel("Raw Data.xlsx", skip = 2, sheet = 2)
@@ -24,11 +25,11 @@ selection <- c(
   upper_ci = "Confidence interval (upper)"
 )
 
-eol_data <- select(eol_data, all_of(selection))
+eol_data <- select(raw_data, all_of(selection))
 
 eol_data[c("n", "female", "AUC")] <- lapply(eol_data[c("n", "female", "AUC")], as.numeric)
 
-# fix ages
+# separate mean and sd for age
 
 eol_data <- eol_data %>%
   extract(
@@ -38,3 +39,20 @@ eol_data <- eol_data %>%
     convert = TRUE,
     remove = FALSE
   )
+
+# Convert timeframes to days
+
+eol_data <- eol_data %>%
+  mutate(
+    timing_days = case_when(
+      str_detect(timing, "day")   ~ as.numeric(str_extract(timing, "\\d+\\.?\\d*")),
+      str_detect(timing, "week")  ~ as.numeric(str_extract(timing, "\\d+\\.?\\d*")) * 7,
+      str_detect(timing, "month") ~ as.numeric(str_extract(timing, "\\d+\\.?\\d*")) * 30,
+      str_detect(timing, "year")  ~ as.numeric(str_extract(timing, "\\d+\\.?\\d*")) * 365,
+      TRUE ~ NA_real_
+    )
+  )
+
+eol_data <- eol_data[eol_data$timing != "In-Hospital" & eol_data$timing != "In-hospital",]
+
+write.csv(eol_data, "data_cleaned.csv")
