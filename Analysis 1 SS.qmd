@@ -1,0 +1,25 @@
+---
+title: "Analysis SS"
+format: html
+editor: visual
+---
+``` {r}
+library(tidyverse)
+dat <- read.csv("data_cleaned.csv")
+
+library(metamisc)
+library(dplyr)
+
+# External validation only
+
+dat <- filter(dat, study_type == "External Validation")
+
+# selecting only the timeframe closest to 6 months (biggest)
+
+dat <- dat %>%
+  group_by(model, author, setting, country, n) %>%
+  slice_max(order_by = timing_days, n = 1) %>%
+  ungroup()
+
+```
+
