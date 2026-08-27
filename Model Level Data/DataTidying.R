@@ -53,6 +53,27 @@ eol_data <- eol_data %>%
     )
   )
 
+# clean setting variable
+
+unique(eol_data$setting)
+
+eol_data <- eol_data %>%
+  mutate(setting = case_match(setting,
+                          "Palliative Care Unit" ~ "Specialist Palliative Care",
+                          "hospice" ~ "Specialist Palliative Care",
+                          "Hospice" ~ "Specialist Palliative Care",
+                          "Hospital palliative care team" ~ "Specialist Palliative Care",
+                          "Palliative care unit" ~ "Specialist Palliative Care",
+                          "nr" ~ NA,
+                          "Palliative and Home based palliative units" ~ "Specialist Palliative Care",
+                          "Palliative care team" ~ "Specialist Palliative Care",
+                          "PCU and hospice" ~ "Specialist Palliative Care",
+                          "PCU inpatient" ~ "Specialist Palliative Care",
+                          "Home palliative care" ~ "Specialist Palliative Care",
+                          "Hospital, ambulatory, palliative care and palliative medical oncology" ~ "Specialist Palliative Care",
+                          .default = setting
+  ))
+
 eol_data <- eol_data[eol_data$timing != "In-Hospital" & eol_data$timing != "In-hospital",]
 
 write.csv(eol_data, "data_cleaned.csv")
