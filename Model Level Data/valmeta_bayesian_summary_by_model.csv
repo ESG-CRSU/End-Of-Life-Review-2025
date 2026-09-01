@@ -1,0 +1,4 @@
+"model","k_datasets","pooled_cstat","ci_lower","ci_upper","pi_lower","pi_upper"
+"Child-Pugh score",10,0.725,0.66,0.792,0.532,0.897
+"FIPS",4,0.648,0.523,0.786,0.403,0.909
+"MELD-Na",10,0.728,0.671,0.786,0.543,0.884
