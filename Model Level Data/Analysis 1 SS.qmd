@@ -1,0 +1,232 @@
+---
+title: "Analysis SS"
+format: html
+editor: visual
+---
+``` {r}
+library(tidyverse)
+dat <- read.csv("data_cleaned.csv")
+install.packages("rjags")
+
+library(metamisc)
+library(dplyr)
+library(runjags)
+library(rjags)
+
+# External validation only
+
+dat <- filter(dat, study_type == "External Validation")
+
+# selecting only the timeframe closest to 6 months (biggest but with a range of 3 to 9 months)
+
+#creating a unique dataset based on columns
+dataset_id_cols <- c("model", "author", "year", "country", "setting")
+
+ dat <- dat %>%
+  mutate(dataset_id = paste(!!!rlang::syms(dataset_id_cols), sep = " | "))
+ 
+dat_one_timing <- dat %>%
+  filter(timing_days >=88 & timing_days <= 268) %>%
+  group_by(dataset_id) %>%
+  slice_min(order_by = abs(timing_days - 178), n = 1, with_ties = FALSE) %>%
+  ungroup()
+
+#view the datasets removed
+dropped_datasets <- dat %>%
+  distinct(dataset_id) %>%
+  anti_join(dat_one_timing %>% distinct(dataset_id), by = "dataset_id")
+
+dropped_datasets
+
+#keep only models with 4 or more datasets
+
+model_counts <- dat_one_timing %>%
+  count(model, name = "n_datasets") %>%
+  arrange(desc(n_datasets))
+
+
+models_keep <- model_counts %>%
+  filter(n_datasets >= 4) %>%
+  pull(model)
+
+ 
+final_dat <- dat_one_timing %>%
+  filter(model %in% models_keep) 
+
+final_dat
+
+
+
+#run frequentist meta-analyses and produce forest plots for each of the remaining models 
+
+
+final_dat %>% count(model, name = "n_datasets_used")
+models <- unique(final_dat$model)
+
+valmeta_results <- list()
+
+for (m in models) {
+ 
+  dat_m <- final_dat %>% filter(model == m)
+ 
+  res <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, method="REML", N=n, data=dat_m, slab=author)
+  
+   valmeta_results[[m]] <- res
+   
+   cat("\n\n============================\n")
+  cat("Model:", m, "\n")
+  cat("============================\n")
+   print(summary(res))
+  
+ fname <- paste0("valmeta_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png")
+  png(fname, width = 1000, height = 700, res = 120)
+  print(plot(res))   # plot.valmeta returns a ggplot object, so wrap in print() inside png()
+  dev.off()  
+   
+   
+    
+}
+
+#Produce a summary table of results
+
+summary_table <- bind_rows(lapply(names(valmeta_results), function(m) {
+  res <- valmeta_results[[m]]
+ 
+  data.frame(
+    model        = m,
+    k_datasets   = nrow(res$data),
+    pooled_cstat = round(res$est, 3),
+    ci_lower     = round(res$ci.lb, 3),
+    ci_upper     = round(res$ci.ub, 3),
+    pi_lower     = round(res$pi.lb, 3),   # prediction interval
+    pi_upper     = round(res$pi.ub, 3),
+    tau2         = round(res$fit$tau2, 4)
+  )
+}))
+ 
+print(summary_table)
+
+write.csv(summary_table, "valmeta_summary_by_model.csv", row.names = FALSE)
+
+#Fit bayesian MA with uniform prior 
+
+bayes_pars <- list(seed = 123)
+
+final_dat %>% count(model, name = "n_datasets_used")
+models <- unique(final_dat$model)
+
+valmeta_bayes_results <- list()
+
+for (m in models) {
+ 
+  dat_m <- final_dat %>% filter(model == m)
+ 
+  res <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, method="BAYES",pars=bayes_pars, N=n, data=dat_m, slab=author)
+  
+   valmeta_bayes_results[[m]] <- res
+   
+   cat("\n\n============================\n")
+  cat("Model(Bayesian MA):", m, "\n")
+  cat("============================\n")
+   print(res)
+  
+ fname <- paste0("valmeta_bayes_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png")
+  png(fname, width = 1000, height = 700, res = 120)
+  print(plot(res))   # plot.valmeta returns a ggplot object, so wrap in print() inside png()
+  dev.off()  
+   
+   fname_conv <- paste0("valmeta_bayes_convergence_", gsub("[^A-Za-z0-9]", "_", m), ".png")
+  png(fname_conv, width = 1000, height = 700, res = 120)
+  plot(res$fit, vars = "mu.tobs")  # trace + density for pooled effect; adjust var name if needed
+  dev.off()
+    
+}
+
+res
+
+#Produce a summary table of results
+
+summary_table <- bind_rows(lapply(names(valmeta_bayes_results), function(m) {
+  res <- valmeta_bayes_results[[m]]
+ 
+  data.frame(
+    model        = m,
+    k_datasets   = nrow(res$data),
+    pooled_cstat = round(res$est, 3),
+    ci_lower     = round(res$ci.lb, 3),
+    ci_upper     = round(res$ci.ub, 3),
+    pi_lower     = round(res$pi.lb, 3),   # prediction interval
+    pi_upper     = round(res$pi.ub, 3)
+  )
+}))
+ 
+print(summary_table)
+
+write.csv(summary_table, "valmeta_bayesian_summary_by_model.csv", row.names = FALSE)
+
+
+#Fit a truncated student t prior 
+
+pars.model <- list(hp.tau.dist="dhalft",
+hp.tau.sigma=0.5,
+hp.tau.min=0,
+hp.tau.max=10,
+hp.tau.df=3)
+
+bayes_pars <- list(seed = 123)
+
+final_dat %>% count(model, name = "n_datasets_used")
+models <- unique(final_dat$model)
+
+valmeta_bayes_prior_results <- list()
+
+
+for (m in models) {
+ 
+  dat_m <- final_dat %>% filter(model == m)
+ 
+  res <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, method="BAYES",pars=pars.model, N=n, data=dat_m, slab=author)
+  
+   valmeta_bayes_prior_results[[m]] <- res
+   
+   cat("\n\n============================\n")
+  cat("Model(Bayesian MA):", m, "\n")
+  cat("============================\n")
+   print(res)
+  
+ fname <- paste0("valmeta_bayes_prior_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png")
+  png(fname, width = 1000, height = 700, res = 120)
+  print(plot(res))   # plot.valmeta returns a ggplot object, so wrap in print() inside png()
+  dev.off()  
+   
+   fname_conv <- paste0("valmeta_bayes_prior_convergence_", gsub("[^A-Za-z0-9]", "_", m), ".png")
+  png(fname_conv, width = 1000, height = 700, res = 120)
+  plot(res$fit, vars = "mu.tobs")  # trace + density for pooled effect; adjust var name if needed
+  dev.off()
+    
+}
+
+
+
+#Produce a summary table of results
+
+summary_table <- bind_rows(lapply(names(valmeta_bayes_prior_results), function(m) {
+  res <- valmeta_bayes_prior_results[[m]]
+ 
+  data.frame(
+    model        = m,
+    k_datasets   = nrow(res$data),
+    pooled_cstat = round(res$est, 3),
+    ci_lower     = round(res$ci.lb, 3),
+    ci_upper     = round(res$ci.ub, 3),
+    pi_lower     = round(res$pi.lb, 3),   # prediction interval
+    pi_upper     = round(res$pi.ub, 3)
+  )
+}))
+ 
+print(summary_table)
+
+write.csv(summary_table, "valmeta_bayesian_prior_summary_by_model.csv", row.names = FALSE)
+  
+```
+
