@@ -17,6 +17,7 @@ dat <- read.csv("data_cleaned.csv")
 library(metamisc)
 library(dplyr)
 library(metafor)
+library(stringr)
 
 # External validation only
 
@@ -31,10 +32,6 @@ dat <- dat %>%
 
 ```
 
-``` {r}
-fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
-fit
-```
 # Setting
 
 All Categorised Settings:
@@ -94,9 +91,6 @@ title("Subgroup Analysis of Clinical Setting for C-Statistic of All Models")
 Specialist Palliative Care vs Non-specialist:
 
 ``` {r}
-#regdata <- fit$data
-#regdata$setting <- dat$setting
-# meta_setting <- rma(yi = theta, sei = theta.se, mods = ~ setting2, method = "REML", data = regdata)
 
 dat$setting2 <- dat$setting
 dat$setting2[dat$setting2 != "Specialist Palliative Care" & !is.na(dat$setting2)] <- "Non-Specialist Care"
@@ -202,4 +196,104 @@ legend("bottomright",
        bty    = "n",
        cex    = 0.8)
 title("Subgroup Analysis of Condition Group for C-Statistic of All Models")
+```
+
+# Continent
+
+``` {r}
+
+dat <- dat %>%
+  mutate(
+    continent = case_when(
+      str_detect(country, "Portugal")   ~ "Europe",
+      str_detect(country, "UK")   ~ "Europe",
+      str_detect(country, "Turkey")   ~ "Europe",
+      str_detect(country, "Italy")   ~ "Europe",
+      str_detect(country, "Austra")   ~ "Europe",
+      str_detect(country, "Austria")   ~ "Europe",
+      str_detect(country, "Denmark")   ~ "Europe",
+      str_detect(country, "Germany")   ~ "Europe",
+      str_detect(country, "Spain")   ~ "Europe",
+      str_detect(country, "Switzerland")   ~ "Europe",
+      str_detect(country, "USA")  ~ "North America",
+      str_detect(country, "USA")  ~ "North America",
+      str_detect(country, "China") ~ "Asia",
+      str_detect(country, "Japan") ~ "Asia",
+      str_detect(country, "Korea") ~ "Asia",
+      str_detect(country, "South Korea") ~ "Asia",
+      str_detect(country, "Malaysia") ~ "Asia",
+      str_detect(country, "Indonesia") ~ "Asia",
+      str_detect(country, "Taiwan") ~ "Asia",
+      str_detect(country, "Australia")  ~ "Australia",
+    )
+  )
+
+### fit one random-effects model per subgroup
+subgroups <- split(dat, dat$continent)
+res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
+
+### pull out pooled estimate, CI, PI and k for each subgroup
+est   <- sapply(res.list, function(x) x$est)
+ci.lb <- sapply(res.list, function(x) x$ci.lb)
+ci.ub <- sapply(res.list, function(x) x$ci.ub)
+pi.lb <- sapply(res.list, function(x) x$pi.lb)
+pi.ub <- sapply(res.list, function(x) x$pi.ub)
+k     <- sapply(res.list, function(x) x$numstudies)
+
+n <- length(res.list)
+slabs <- paste0(names(res.list), " (k = ", k, ")")
+
+### make sure the x-axis is wide enough for the (wider) prediction intervals
+xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
+xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
+```
+
+``` {r}
+#| fig-width: 7
+#| fig-height: !expr 1.5 + 0.55 * n
+#| fig-dpi: 300
+
+par(mar = c(4, 4, 2, 2))
+
+forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+       slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
+       xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
+
+### add prediction intervals as dotted whiskers around each diamond
+rows <- n:1   # forest() plots the first element at the top
+segments(pi.lb, rows, pi.ub, rows, lty = "dotted", lwd = 1.3)
+
+### legend distinguishing the two interval types
+legend("bottomright",
+       legend = c("Pooled estimate (95% CI)", "95% Prediction interval"),
+       pch    = c(18, NA),
+       lty    = c(1, 3),
+       lwd    = c(1.5, 1.3),
+       pt.cex = c(1.5, NA),
+       bty    = "n",
+       cex    = 0.8)
+title("Subgroup Analysis of Continent for C-Statistic of All Models")
+```
+
+``` {r}
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+
+agedata <- fit$data # transformed c-statistic effect sizes
+agedata$mean_age <- dat$mean_age
+
+meta_age <- rma(yi = theta, sei = theta.se, mods = ~ mean_age, method = "REML", data = agedata)
+
+meta_age
+
+### bubble plot, back-transformed to the original c-statistic scale
+regplot(meta_age, mod = "mean_age",
+        transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
+        xlab = "Age",
+        ylab = "C-Statistic",
+        pi = TRUE,                # add prediction interval band alongside the CI
+        shade = TRUE,             # shaded CI region
+       # label = TRUE,             # label individual study bubbles
+       # legend = TRUE,
+        bty = "l", las = 1)
 ```
