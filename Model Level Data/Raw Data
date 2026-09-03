@@ -40,12 +40,12 @@ MPI,Minne 2011/#2156,Will,Sahar,External Validation,Pilotto,2009,Italy ,Neurodeg
 MPI,Minne 2011/#2156,Will,Sahar,Development,Pilotto,2008,Italy ,n/a,Elderly Hospitalised Patients,Cohort,Hospital (inpatient),838,6 months,79.2 (7.3),55.4,0.751,0.7,0.8,nr
 MPI,Owusuaa 2022/#1728,Will,Sahar,External Validation,Giantin,2013,Italy ,Cancer,Advanced cancer,Cohort,Hospital (inpatient),160,6 months,79.4 (5.7),54.5,0.815,0.746,0.884,nr
 ALBI,Peng 2020/#4702,Will,Sahar,External Validation,Coelho,2016,Portugal,Organ Failure,Liver Failure ,nr,nr,167,6 months,Median 65 IQR 19,13,0.73,0.65,0.81,nr
-ALBI,Peng 2020/#4702,Will,Sahar,External Validation,Ho,2018,China,Organ Failure,Liver Failure ,Cohort,nr,174,1 year ,median IQR 62 (27–90),14.4,0.58,0.48,0.68,nr
+ALBI,Peng 2020/#4702,Will,Sahar,External Validation,Ho,2018,China,Organ Failure,Liver Failure ,Cohort,nr,174,1 year ,median IQR 62 (27â€“90),14.4,0.58,0.48,0.68,nr
 ALBI,Peng 2020/#4702,Will,Sahar,External Validation,Jaruvongvanich,2018,USA,Organ Failure,Liver Failure ,Cohort,nr,900,1 year ,63.2 (11.4),26.7,0.638,0.599,0.676,nr
 ALBI,Peng 2020/#4702,Will,Sahar,Development,Kim,2018,South Korea,Organ Failure,Liver Failure ,Cohort,nr,476,1 year , 62.3 (10.3) ,20.00,0.78,0.73,0.83,nr
 ALBI,Peng 2020/#4702,Will,Sahar,Internal Validation,Kim,2018,South Korea,Organ Failure,Liver Failure ,Cohort,nr,475,1 year , 63.1 (10.8),21.00,0.78,0.73,0.84,nr
 ALBI,Peng 2020/#4702,Will,Sahar,External Validation,Kim,2018,South Korea,Organ Failure,Liver Failure ,Cohort,nr,243,1 year ,65.8 (10.1),22.00,0.7,0.57,0.83,nr
-ALBI,Peng 2020/#4702,Will,Sahar,External Validation,Liu,2017,Taiwan,Organ Failure,Liver Failure ,Cohort,nr,3182,1 year ,median IQR 65 (55–75),23,0.748,0.732,0.763,nr
+ALBI,Peng 2020/#4702,Will,Sahar,External Validation,Liu,2017,Taiwan,Organ Failure,Liver Failure ,Cohort,nr,3182,1 year ,median IQR 65 (55â€“75),23,0.748,0.732,0.763,nr
 ALBI,Peng 2020/#4702,Will,Sahar,External Validation,Na ,2018,South Korea,Organ Failure,Liver Failure ,Cohort,Hospital (inpatient),2099,6 months,58.3 (10.1),20.3,0.746,0.725,0.765,nr
 Child-Pugh score ,Zhao 2024/#2638,Will,Sahar,External Validation,Furschub,2022,Austria,Organ Failure,cirrhotic portal hypertension,Cohort,Hospital (inpatient),82,90 days,57,23,0.693,0.55,0.84,nr
 FIPS,Zhao 2024/#2638,Will,Sahar,Development,Bettinger,2021,Germany,Organ Failure,cirrhotic portal hypertension,Cohort,Hospital (inpatient),1496,3 months,57.9 (12.1),nr,0.741,0.705,0.777,nr
@@ -64,10 +64,10 @@ CLIF-SOFA,Zheng 2017/#1826,Will,Sahar,Development,Yan,2015,China,Organ Failure,L
 CLIF-SOFA,Zheng 2017/#1826,Will,Sahar,Internal Validation,Yan,2015,China,Organ Failure,Liver Failure ,Cohort,Hospital (inpatient),212,3 months,46.9 (13.2),20.8,0.787,0.725,0.849,nr
 MELD-Na,Zheng 2017/#1826,Will,Sahar,External Validation,Shen,2016,China,Organ Failure,Liver Failure ,Cohort,Hospital (inpatient),232,3 months,46.1 (10.5),23.3,0.7,0.63,0.77,nr
 MELD-Na,Zheng 2017/#1826,Will,Sahar,External Validation,Wan ,2015,China,Organ Failure,Liver Failure ,Cohort,Hospital (inpatient),72,3 months,"Median 43, range 17-79",9.7,0.74,0.63,0.84,nr
-PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,De Giglio,2022,Italy ,Cancer,Advanced non–small cell lung cancer,Cohort,Hospital (inpatient),183,30 days,"65 and younger (n = 58), older than 65 (n=125)",37.7,0.73,0.61,0.84,nr
-PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,De Giglio,2022,Italy ,Cancer,Advanced non–small cell lung cancer,Cohort,Hospital (inpatient),183,90 days,"65 and younger (n = 58), older than 65 (n=125)",37.7,0.84,0.72,0.95,nr
-PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,Hui,2016,United States ,Cancer,Advanced cancer ,Cohort,Hospital (inpatient),216,30 days,median: 54.9 (22 – 79),58,0.78,0.7,0.87,nr
-PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,Hui,2016,United States ,Cancer,Advanced cancer ,Cohort,Hospital (inpatient),216,100 days ,median: 54.9 (22 – 79),58,0.68,0.61,0.76,nr
+PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,De Giglio,2022,Italy ,Cancer,Advanced nonâ€“small cell lung cancer,Cohort,Hospital (inpatient),183,30 days,"65 and younger (n = 58), older than 65 (n=125)",37.7,0.73,0.61,0.84,nr
+PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,De Giglio,2022,Italy ,Cancer,Advanced nonâ€“small cell lung cancer,Cohort,Hospital (inpatient),183,90 days,"65 and younger (n = 58), older than 65 (n=125)",37.7,0.84,0.72,0.95,nr
+PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,Hui,2016,United States ,Cancer,Advanced cancer ,Cohort,Hospital (inpatient),216,30 days,median: 54.9 (22 â€“ 79),58,0.78,0.7,0.87,nr
+PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,Hui,2016,United States ,Cancer,Advanced cancer ,Cohort,Hospital (inpatient),216,100 days ,median: 54.9 (22 â€“ 79),58,0.68,0.61,0.76,nr
 PaP,Yoong 2024/#3400,Sakineh,Sahar,External Validation,Maltoni M,2022,Italy ,Cancer,"Gastrointestinal, respiratory, genitourinary, and others",Cohort,Hospice,255,30 days ,"Median (IQR)
 = 70 (60-
 77) Range
@@ -81,31 +81,31 @@ PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Kim ,2014,Korea ,Cancer,A
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Yoon,2014,Korea,Cancer,Advanced cancer,Cohort,Palliative Care Unit,94,30 days ,64.06(13.67),43.6,0.673,0.544,0.802,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Yoon,2014,Korea,Cancer,Advanced cancer,Cohort,Palliative Care Unit,94,3 weeks,64.06(13.67),43.6,0.69,0.579,0.802,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Hamano,2014,Japan,Cancer,Advanced Cancer,Cohort,Palliative Care Unit,66,3 weeks," Median (range)
-=75.6±11.2",27.3,0.74,0.59,0.88,nr
+=75.6Â±11.2",27.3,0.74,0.59,0.88,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Hamano,2014,Japan,Cancer,Advanced Cancer,Cohort,Palliative Care Unit,66,6 weeks ," Median (range)
-=75.6±11.2",27.3,0.67,0.54,0.81,nr
+=75.6Â±11.2",27.3,0.67,0.54,0.81,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Farinholt,2018,USA,Cancer,Advanced cancer,Cohort,Hospital (inpatient),215,30 days,54.9 (range: 22-79),58.6,0.76,0.66,0.85,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Farinholt,2018,USA,Cancer,Advanced cancer,Cohort,Hospital (inpatient),215,100 days ,54.9 (range: 22-79),58.6,0.64,0.56,0.72,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Ermacora ,2019,Italy,Cancer,Advanced Cancer,Cohort,Palliative Care Unit,334,30 days,"Median (range) =72
-(26–99)",47,0.72,0.67,0.77,nr
+(26â€“99)",47,0.72,0.67,0.77,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Hui,2020,USA,Cancer,Advanced cancer ,Cohort,Palliative Care Unit,204,30 days ,61.8 (range:25-91),53.9,0.85,0.78,0.92,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Shatri,2021,Indonesia,Cancer,Advanced cancer,Cohort,Palliative Care Unit,160,3 weeks  ,50.1 (20-83),68.1,0.822,0.749,0.895,nr
 PPI,Yoong 2023/#3473,Sahar,Sakineh,External Validation,Kishino,2022,Japan,Cancer,Head and neck squamous cell carcinoma,Cohort,nr,59,30 days,"Median (range) =65
-(26–84)",10.1,0.84,0.711,0.969,nr
+(26â€“84)",10.1,0.84,0.711,0.969,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Maltoni ,2012,Italy,Cancer,Advanced cancer ,Cohort,Hospice ,549,30 days ,median 71 (range 18-91),nr,0.72,0.7,0.73,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Kim,2014,Korea,Cancer,Advanced cancer ,Cohort,Hospice,415,3 weeks,median 60.7(12.6),nr,0.65,0.61,0.7,nr
-PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,R Mendis,2015,Australia,Cancer,Advanced cancer,Cohort,Palliative and Home based palliative units ,644,30 days ,PCU=median 64.6 (Range 18.6 – 93.9) Home-based: median 61.6 (Range 17.2 – 91.6),nr,0.71,0.68,0.74,nr
+PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,R Mendis,2015,Australia,Cancer,Advanced cancer,Cohort,Palliative and Home based palliative units ,644,30 days ,PCU=median 64.6 (Range 18.6 â€“ 93.9) Home-based: median 61.6 (Range 17.2 â€“ 91.6),nr,0.71,0.68,0.74,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Ermacora ,2018,Italy,Cancer,Advanced cancer,Cohort,PCU and hospice,334,30 days ,median = 72,nr,0.72,0.67,0.77,nr
-PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Japan,Cancer,Advanced cancer,Cohort,PCU inpatient ,1422,30 days ,74 (66—81),nr,0.75,0.73,0.78,nr
-PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Korea ,Cancer,Advanced cancer,Cohort,PCU inpatient ,320,30 days ,74 (66—81),nr,0.66,0.6,0.72,nr
-PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Taiwan,Cancer,Advanced cancer,Cohort,PCU inpatient ,33,30 days ,74 (66—81),nr,0.67,0.61,0.74,nr
+PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Japan,Cancer,Advanced cancer,Cohort,PCU inpatient ,1422,30 days ,74 (66â€”81),nr,0.75,0.73,0.78,nr
+PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Korea ,Cancer,Advanced cancer,Cohort,PCU inpatient ,320,30 days ,74 (66â€”81),nr,0.66,0.6,0.72,nr
+PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Taiwan,Cancer,Advanced cancer,Cohort,PCU inpatient ,33,30 days ,74 (66â€”81),nr,0.67,0.61,0.74,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Japan,Cancer,Advanced cancer ,Cohort,Palliative care unit ,1360,30 days ,72.7(12.2),nr,0.79,0.76,0.81,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Korea,Cancer,Advanced cancer ,Cohort,Palliative care unit ,268,30 days ,68.8(12.3),nr,0.74,0.67,0.8,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Japan,Cancer,Advanced cancer ,Cohort,Palliative care unit ,1360,3 weeks,72.7(12.2),nr,0.8,0.78,0.82,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Korea,Cancer,Advanced cancer ,Cohort,Palliative care unit ,268,3 weeks  ,68.8(12.3),nr,0.73,0.67,0.79,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Japan,Cancer,Advanced cancer,Cohort,PCU inpatient ,1896,30 days ,72.4(12.3),nr,0.84,0.82,0.86,nr
 PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Hiratsuka ,2022,Japan,Cancer,Advanced cancer,Cohort,PCU inpatient ,1896,60 days ,72.4(12.3),nr,0.84,0.82,0.87,nr
-PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Scarpi ,2022,Italy,Cancer,Advanced cancer ,Cohort,Hospice ,519,15 days ,71 (range: 18–94),nr,0.74,0.72,0.75,nr
+PaP,Fung 2025/#3000,Sahar,Sakineh,External Validation,Scarpi ,2022,Italy,Cancer,Advanced cancer ,Cohort,Hospice ,519,15 days ,71 (range: 18â€“94),nr,0.74,0.72,0.75,nr
 PaP,Pobar 2021/#4527,Sahar,Sakineh,External Validation,Baba,2015,Japan,Cancer,Advanced cancer ,Cohort,"Hospital, ambulatory, palliative care and palliative medical oncology",2361,21 days ,nr,nr,0.866,0.853,0.919,nr
 MELD-Na,Zheng 2017/#1826,Sakineh,Sahar,External Validation,Xun ,2014,China,Organ Failure,acute-on-chronic liver failure,Cohort,Hospital (inpatient),77,3 months,46 (11),18.2,0.769,0.659,0.878,nr
 MELD-Na,Zheng 2017/#1826,Sakineh,Sahar,External Validation,Yang ,2012,China,Organ Failure,acute-on-chronic liver failure,Cohort,Hospital (inpatient),101,3 months,43,8.9,0.849,0.764,0.912,nr
@@ -151,8 +151,8 @@ CURB65,Ji 2022/#2146,Sakineh,Will,External Validation,Yu,2020,China,Organ Failur
 MEESI-AHF,Siddiqi 2022/#4217,Will,Sakineh,External Validation,Miro,2019,Spain,Organ Failure,Heart Failure ,Cohort,Hospital (outpatient),4711,1 month,80.8 (10.2),54.5,0.81,0.79,0.83,nr
 MEESI-AHF,Siddiqi 2022/#4217,Will,Sakineh,External Validation,Wussler,2019,Switzerland,Organ Failure,Heart Failure ,Cohort,Hospital (outpatient),1247,1 month,79,42.2,0.8,0.76,0.84,nr
 MEESI-AHF,Siddiqi 2022/#4217,Will,Sakineh,Internal Validation,Rossello,2020,Spain,Organ Failure,Heart Failure ,Cohort,Hospital (inpatient),7755,1 month,80.5,54.7,0.82,0.8,0.84,nr
-PaP without clinician predicted survival ,Yoong 2024/#3400,Will,Sakineh,External Validation,De Giglio ,2022,Italy ,Cancer,"Advanced non–small cell lung cancer, treated with singleagent immunotherap",Cohort,Hospital (inpatient),183,1 month ,65 and younger (n = 58) Older than 5 (n = 125),37.7,0.73,0.61,0.84,nr
-PaP without clinician predicted survival ,Yoong 2024/#3400,Will,Sakineh,External Validation,De Giglio ,2022,Italy ,Cancer,"Advanced non–small cell lung cancer, treated with singleagent immunotherap",Cohort,Hospital (inpatient),183,3 months,65 and younger (n = 58) Older than 5 (n = 125),37.7,0.84,0.72,0.95,nr
+PaP without clinician predicted survival ,Yoong 2024/#3400,Will,Sakineh,External Validation,De Giglio ,2022,Italy ,Cancer,"Advanced nonâ€“small cell lung cancer, treated with singleagent immunotherap",Cohort,Hospital (inpatient),183,1 month ,65 and younger (n = 58) Older than 5 (n = 125),37.7,0.73,0.61,0.84,nr
+PaP without clinician predicted survival ,Yoong 2024/#3400,Will,Sakineh,External Validation,De Giglio ,2022,Italy ,Cancer,"Advanced nonâ€“small cell lung cancer, treated with singleagent immunotherap",Cohort,Hospital (inpatient),183,3 months,65 and younger (n = 58) Older than 5 (n = 125),37.7,0.84,0.72,0.95,nr
 PaP without clinician predicted survival ,Yoong 2024/#3400,Will,Sakineh,External Validation,Hiratsuka ,2022,Japan,Cancer,far-advanced cancer,Cohort,Palliative Care Unit,1422,1 month, 74 (66-81),48.9,0.75,0.73,0.78,nr
 PaP without clinician predicted survival ,Yoong 2024/#3400,Will,Sakineh,External Validation,Hiratsuka ,2022,Korea,Cancer,far-advanced cancer,Cohort,Palliative Care Unit,320,1 month ,67.5 (59-78),45.6,0.66,0.6,0.72,nr
 PaP without clinician predicted survival ,Yoong 2024/#3400,Will,Sakineh,External Validation,Hiratsuka ,2022,Taiwan,Cancer,far-advanced cancer,Cohort,Palliative Care Unit,33,1 month ,67(58-79),46.1,0.67,0.61,0.74,nr
@@ -176,7 +176,7 @@ MELD-Na,Zhao 2024/#2638,Sakineh,Will,External Validation,Chapin,2022,Germany,Org
 MELD-Na,Zhao 2024/#2638,Sakineh,Will,External Validation,Chapin,2022,Germany,Organ Failure,cirrhotic portal hypertension,Cohort,Hospital (inpatient),1274,6 months,60.9 (7.9),2.7,0.61,0.57,0.64,nr
 MELD-Na,Zhao 2024/#2638,Sakineh,Will,External Validation,Krishnan,2022,Austria,Organ Failure,cirrhotic portal hypertension,Cohort,Hospital (inpatient),186,1 month ,55.7 (11),33.3,0.709,0.61,0.808,nr
 MELD-Na,Zhao 2024/#2638,Sakineh,Will,External Validation,Krishnan,2022,Austria,Organ Failure,cirrhotic portal hypertension,Cohort,Hospital (inpatient),186,3 months,55.7 (11),33.3,0.73,0.643,0.817,nr
-MELD-Na,Zhao 2024/#2638,Sakineh,Will,Development,Furschub,2022,Austria,Organ Failure,cirrhotic portal hypertension,Cohort,Hospital (inpatient),110,90 days,57 (50– 63) ,23,0.779,0.65,0.91,nr
+MELD-Na,Zhao 2024/#2638,Sakineh,Will,Development,Furschub,2022,Austria,Organ Failure,cirrhotic portal hypertension,Cohort,Hospital (inpatient),110,90 days,57 (50â€“ 63) ,23,0.779,0.65,0.91,nr
 MELD-Na,Zhao 2024/#2638,Sakineh,Will,External Validation,Zhang,2022,China,Organ Failure,cirrhotic portal hypertension,Cohort,Hospital (inpatient),273,1 year,53.54 (10.51),29,0.58,0.49,0.61,nr
 Bilirubin-Platelet,Zhao 2024/#2639,Sahar,Sakineh,Internal validation,Bettinger,2021,Germany ,Organ Failure,Cirrhosis ,Cohort,Hospital (inpatient),375,3 months,58.5 (11.9),nr,0.588,0.506,0.669,nr
 Bilirubin-Platelet,Zhao 2024/#2639,Sahar,Sakineh,Internal validation,Bettinger,2021,Germany ,Organ Failure,Cirrhosis ,Cohort,Hospital (inpatient),375,6 months,58.5 (11.9),nr,0.574,0.505,0.643,nr
