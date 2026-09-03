@@ -37,7 +37,6 @@ dropped_datasets <- dat %>%
   distinct(dataset_id) %>%
   anti_join(dat_one_timing %>% distinct(dataset_id), by = "dataset_id")
 
-print(dropped_datasets)
 
 #keep only models with 4 or more datasets
 
@@ -54,7 +53,7 @@ models_keep <- model_counts %>%
 final_dat <- dat_one_timing %>%
   filter(model %in% models_keep) 
 
-final_dat
+
 
 
 
