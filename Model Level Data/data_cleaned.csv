@@ -1,0 +1,187 @@
+"","model","study_type","author","year","country","condition_group","condition","setting","n","timing","age","mean_age","sd_age","female","AUC","lower_ci","upper_ci","timing_days"
+"1","OPS","External Validation","Yoon",2017,"South Korea","Cancer","Advanced cancer patients with palliative care","Specialist Palliative Care",217,"3 weeks","65.1 (12.8)",65.1,12.8,43.8,0.743,0.675,0.81,21
+"2","OPS","External Validation","Ermacora",2018,"Italy","Cancer","Advanced cancer patients","Specialist Palliative Care",334,"30 days","median (range) =72 (26-99)",NA,NA,47,0.7,0.64,0.75,30
+"3","OPS","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer patients","Specialist Palliative Care",1360,"1 month","72.7(12.2)",72.7,12.2,51,0.7,0.68,0.73,30
+"4","OPS","External Validation","Hiratsuka",2022,"Korea","Cancer","Advanced cancer patients","Specialist Palliative Care",267,"1 month","68.8 (12.3)",68.8,12.3,56.3,0.71,0.64,0.77,30
+"5","PPS","External Validation","Kim",2014,"South Korea","Cancer","Advanced cancer","Specialist Palliative Care",415,"3 weeks","60.7 (12.6)",60.7,12.6,42.2,0.729,0.684,0.772,21
+"6","PPS","External Validation","Kim",2014,"South Korea","Cancer","Advanced cancer","Specialist Palliative Care",415,"4 weeks","60.7 (12.6)",60.7,12.6,42.2,0.771,0.727,0.81,28
+"7","PPS","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer patients","Specialist Palliative Care",1896,"30 days","72.4(12.3)",72.4,12.3,49.1,0.73,0.7,0.75,30
+"8","PPS","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer patients","Specialist Palliative Care",1896,"60 days","72.4(12.3)",72.4,12.3,49.1,0.73,0.7,0.75,60
+"9","PPI","External Validation","Maltoni",2012,"Italy","Cancer","Advanced cancer","Specialist Palliative Care",549,"30 days","71 (range: 18-94)",NA,NA,51,0.62,0.6,0.65,30
+"10","PPI","External Validation","Hung",2014,"Taiwan","Cancer","Advanced cancer","Specialist Palliative Care",1035,"30 days","median: 60.3",NA,NA,38.7,0.66,0.63,0.69,30
+"11","PPI","External Validation","Hung",2014,"Taiwan","Cancer","Advanced cancer","Specialist Palliative Care",1035,"60 days","median: 60.3",NA,NA,38.7,0.64,0.6,0.68,60
+"12","PPI","External Validation","Hung",2014,"Taiwan","Cancer","Advanced cancer","Specialist Palliative Care",1035,"90 days","median: 60.3",NA,NA,38.7,0.63,0.59,0.68,90
+"13","PPI","External Validation","Kao",2014,"Taiwan","Cancer","Advanced cancer","Specialist Palliative Care",2392,"30 days","median: 58.7",NA,NA,40.3,0.63,0.61,0.65,30
+"14","PPI","External Validation","Kim",2014,"South Korea","cancer","advanced cancer","Specialist Palliative Care",415,"3 weeks","60.7 (12.6)",60.7,12.6,42.2,0.653,0.605,0.699,21
+"15","PPI","External Validation","Kim",2014,"South Korea","Cancer","advanced cancer","Specialist Palliative Care",415,"4 weeks","60.7(12.6)",60.7,12.6,42.2,0.65,0.602,0.696,28
+"16","PPI","External Validation","Ermacora",2018,"Italy","Cancer","Advanced cancer","Specialist Palliative Care",334,"30 days","72 (26-99)",NA,NA,47,0.72,0.67,0.77,30
+"17","PPI","External Validation","Miyagi",2020,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",225,"3 weeks","69.6 (11.8)",69.6,11.8,60.9,0.7596,0.64,0.88,21
+"18","PPI","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",1896,"30 days","72.4 (12.3)",72.4,12.3,49.1,0.74,0.71,0.76,30
+"19","PPI","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",1896,"60 days","72.4 (12.3)",72.4,12.3,49.1,0.74,0.72,0.76,60
+"20","PPI","External Validation","Baba",2015,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",554,"21 days","68.1 (12.7)",68.1,12.7,42.2,0.829,0.794,0.865,21
+"21","PPI","External Validation","Baba",2015,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",820,"21 days","70.8 (12.2)",70.8,12.2,46,0.766,0.733,0.798,21
+"22","PPI","External Validation","Baba",2015,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",472,"21 days","74.3 (11.9)",74.3,11.9,36.4,0.754,0.708,0.8,21
+"23","PPI","External Validation","Baba",2015,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",554,"42 days","68.1 (12.7)",68.1,12.7,42.2,0.819,0.784,0.853,42
+"24","PPI","External Validation","Baba",2015,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",820,"42 days","70.8 (12.2)",70.8,12.2,46,0.75,0.715,0.785,42
+"25","PPI","External Validation","Baba",2015,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",472,"42 days","74.3 (11.9)",74.3,11.9,36.4,0.758,0.715,0.801,42
+"26","PPI","External Validation","Maltoni",2012,"Italy","Cancer","Advanced cancer","Specialist Palliative Care",549,"30 days","Median: 71 (18-94)",NA,NA,51,0.62,0.6,0.65,30
+"27","PPI","External Validation","Hamano",2015,"Japan","Cancer","Advanced cancer","Other",2343,"3 weeks","69.1 (12.8)",69.1,12.8,42.5,0.801,0.783,0.819,21
+"28","PPI","External Validation","Hamano",2015,"Japan","Cancer","Advanced cancer","Other",2343,"6 weeks","69.1 (12.8)",69.1,12.8,42.5,0.8,0.782,0.818,42
+"29","PPI","External Validation","Samsudin",2022,"Malaysia","n/a","Mixed chronic diseases including Heart failure, respiratory disease, renal
+failure, chronic liver disease, and
+neurological disease (stroke).","Hospital (inpatient)",108,"6 months","72.81 (8.024)",72.81,8.024,41.7,0.945,0.904,0.985,180
+"30","PPI","External Validation","Stone",2021,"UK","Cancer","Incurable cancer","Specialist Palliative Care",1833,"3 weeks","70.2(11.9)",70.2,11.9,NA,0.675,0.652,0.699,21
+"31","PPI","External Validation","Stone",2021,"UK","Cancer","Incurable cancer","Specialist Palliative Care",1833,"6 weeks","70.2(11.9)",70.2,11.9,48.8,0.655,0.633,0.676,42
+"32","CURB65","External Validation","Parsonage",2009,"UK","n/a","Pneumonia","Hospital (inpatient)",428,"1 month","nr",NA,NA,NA,0.78,0.73,0.83,30
+"33","MPI","External Validation","Pilotto",2009,"Italy","Neurodegenerative Disease","Dementia","Hospital (inpatient)",262,"6 months","80.8 (6.7)",80.8,6.7,65.6,0.79,0.73,0.84,180
+"34","MPI","Development","Pilotto",2008,"Italy","n/a","Elderly Hospitalised Patients","Hospital (inpatient)",838,"6 months","79.2 (7.3)",79.2,7.3,55.4,NA,0.7,0.8,180
+"35","MPI","External Validation","Giantin",2013,"Italy","Cancer","Advanced cancer","Hospital (inpatient)",160,"6 months","79.4 (5.7)",79.4,5.7,54.5,0.815,0.746,0.884,180
+"36","ALBI","External Validation","Coelho",2016,"Portugal","Organ Failure","Liver Failure",NA,167,"6 months","Median 65 IQR 19",NA,NA,13,0.73,0.65,0.81,180
+"37","ALBI","External Validation","Ho",2018,"China","Organ Failure","Liver Failure",NA,174,"1 year","median IQR 62 (27–90)",NA,NA,14.4,0.58,0.48,0.68,365
+"38","ALBI","External Validation","Jaruvongvanich",2018,"USA","Organ Failure","Liver Failure",NA,900,"1 year","63.2 (11.4)",63.2,11.4,26.7,0.638,0.599,0.676,365
+"39","ALBI","Development","Kim",2018,"South Korea","Organ Failure","Liver Failure",NA,476,"1 year","62.3 (10.3)",62.3,10.3,20,0.78,0.73,0.83,365
+"40","ALBI","Internal Validation","Kim",2018,"South Korea","Organ Failure","Liver Failure",NA,475,"1 year","63.1 (10.8)",63.1,10.8,21,0.78,0.73,0.84,365
+"41","ALBI","External Validation","Kim",2018,"South Korea","Organ Failure","Liver Failure",NA,243,"1 year","65.8 (10.1)",65.8,10.1,22,0.7,0.57,0.83,365
+"42","ALBI","External Validation","Liu",2017,"Taiwan","Organ Failure","Liver Failure",NA,3182,"1 year","median IQR 65 (55–75)",NA,NA,23,0.748,0.732,0.763,365
+"43","ALBI","External Validation","Na",2018,"South Korea","Organ Failure","Liver Failure","Hospital (inpatient)",2099,"6 months","58.3 (10.1)",58.3,10.1,20.3,0.746,0.725,0.765,180
+"44","Child-Pugh score","External Validation","Furschub",2022,"Austria","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",82,"90 days","57",NA,NA,23,0.693,0.55,0.84,90
+"45","FIPS","Development","Bettinger",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1496,"3 months","57.9 (12.1)",57.9,12.1,NA,0.741,0.705,0.777,90
+"46","FIPS","Development","Bettinger",2022,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1496,"6 months","58.5 (11.9)",58.5,11.9,NA,0.716,0.685,0.747,180
+"47","FIPS","Internal Validation","Bettinger",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",375,"3 months","58.5 (11.9)",58.5,11.9,NA,0.723,0.66,0.781,90
+"48","FIPS","Internal Validation","Bettinger",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",375,"6 months","58.5 (11.9)",58.5,11.9,NA,0.713,0.657,0.77,180
+"49","FIPS","External Validation","Kraglund",2021,"Denmark","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",104,"3 months","nr",NA,NA,NA,0.59,0.44,0.74,90
+"50","FIPS","External Validation","Kraglund",2021,"Denmark","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",104,"6 months","nr",NA,NA,NA,0.57,0.43,0.72,180
+"51","FIPS","External Validation","Wang",2021,"China","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",536,"3 months","nr",NA,NA,NA,0.73,0.57,0.89,90
+"52","FIPS","External Validation","Wang",2021,"China","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",536,"6 months","nr",NA,NA,NA,0.68,0.56,0.8,180
+"53","FIPS","External Validation","Chapin",2022,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1274,"1 month","60.9 (7.9)",60.9,7.9,2.7,0.72,0.66,0.77,30
+"54","FIPS","External Validation","Chapin",2022,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1274,"3 months","60.9 (7.9)",60.9,7.9,2.7,0.65,0.61,0.7,90
+"55","FIPS","External Validation","Chapin",2022,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1274,"6 months","60.9 (7.9)",60.9,7.9,2.7,0.64,0.6,0.67,180
+"56","FIPS","External Validation","Furschub",2022,"Austria","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",82,"90 days","57",NA,NA,23,0.751,0.6,0.9,90
+"57","CLIF-SOFA","Development","Yan",2015,"China","Organ Failure","Liver Failure","Hospital (inpatient)",220,"3 months","46.9 (13.4)",46.9,13.4,26.8,0.764,0.7,0.827,90
+"58","CLIF-SOFA","Internal Validation","Yan",2015,"China","Organ Failure","Liver Failure","Hospital (inpatient)",212,"3 months","46.9 (13.2)",46.9,13.2,20.8,0.787,0.725,0.849,90
+"59","MELD-Na","External Validation","Shen",2016,"China","Organ Failure","Liver Failure","Hospital (inpatient)",232,"3 months","46.1 (10.5)",46.1,10.5,23.3,0.7,0.63,0.77,90
+"60","MELD-Na","External Validation","Wan",2015,"China","Organ Failure","Liver Failure","Hospital (inpatient)",72,"3 months","Median 43, range 17-79",NA,NA,9.7,0.74,0.63,0.84,90
+"61","PaP","External Validation","De Giglio",2022,"Italy","Cancer","Advanced non–small cell lung cancer","Hospital (inpatient)",183,"30 days","65 and younger (n = 58), older than 65 (n=125)",NA,NA,37.7,0.73,0.61,0.84,30
+"62","PaP","External Validation","De Giglio",2022,"Italy","Cancer","Advanced non–small cell lung cancer","Hospital (inpatient)",183,"90 days","65 and younger (n = 58), older than 65 (n=125)",NA,NA,37.7,0.84,0.72,0.95,90
+"63","PaP","External Validation","Hui",2016,"United States","Cancer","Advanced cancer","Hospital (inpatient)",216,"30 days","median: 54.9 (22 – 79)",NA,NA,58,0.78,0.7,0.87,30
+"64","PaP","External Validation","Hui",2016,"United States","Cancer","Advanced cancer","Hospital (inpatient)",216,"100 days","median: 54.9 (22 – 79)",NA,NA,58,0.68,0.61,0.76,100
+"65","PaP","External Validation","Maltoni M",2022,"Italy","Cancer","Gastrointestinal, respiratory, genitourinary, and others","Specialist Palliative Care",255,"30 days","Median (IQR)
+= 70 (60-
+77) Range
+=38-100",NA,NA,44.7,0.81,0.69,0.93,30
+"66","PPI","External Validation","Hung",2014,"Taiwan","Cancer","Terminal cancer","Specialist Palliative Care",1035,"30 days","median:60.3",NA,NA,38.7,0.66,0.63,0.69,30
+"67","PPI","External Validation","Hung",2014,"Taiwan","Cancer","Terminal cancer","Specialist Palliative Care",1035,"60 days","median:60.3",NA,NA,38.7,0.64,0.6,0.68,60
+"68","PPI","External Validation","Hung",2014,"Taiwan","Cancer","Terminal cancer","Specialist Palliative Care",1035,"90 days","median:60.3",NA,NA,38.7,0.63,0.59,0.68,90
+"69","PPI","External Validation","Kao",2014,"Taiwan","Cancer","Terminal cancer","Hospital (inpatient)",2392,"30 days","median: 58.7 (49-71)",NA,NA,40.3,0.63,0.61,0.65,30
+"70","PPI","External Validation","Kim",2014,"Korea","Cancer","Advanced Cancer","Specialist Palliative Care",415,"3 weeks","60.7 (12.5)",60.7,12.5,42.3,0.653,0.605,0.699,21
+"71","PPI","External Validation","Kim",2014,"Korea","Cancer","Advanced Cancer","Specialist Palliative Care",415,"4 weeks","60.7 (12.5)",60.7,12.5,42.3,0.65,0.602,0.696,28
+"72","PPI","External Validation","Yoon",2014,"Korea","Cancer","Advanced cancer","Specialist Palliative Care",94,"30 days","64.06(13.67)",64.06,13.67,43.6,0.673,0.544,0.802,30
+"73","PPI","External Validation","Yoon",2014,"Korea","Cancer","Advanced cancer","Specialist Palliative Care",94,"3 weeks","64.06(13.67)",64.06,13.67,43.6,0.69,0.579,0.802,21
+"74","PPI","External Validation","Hamano",2014,"Japan","Cancer","Advanced Cancer","Specialist Palliative Care",66,"3 weeks","Median (range)
+=75.6±11.2",NA,NA,27.3,0.74,0.59,0.88,21
+"75","PPI","External Validation","Hamano",2014,"Japan","Cancer","Advanced Cancer","Specialist Palliative Care",66,"6 weeks","Median (range)
+=75.6±11.2",NA,NA,27.3,0.67,0.54,0.81,42
+"76","PPI","External Validation","Farinholt",2018,"USA","Cancer","Advanced cancer","Hospital (inpatient)",215,"30 days","54.9 (range: 22-79)",NA,NA,58.6,0.76,0.66,0.85,30
+"77","PPI","External Validation","Farinholt",2018,"USA","Cancer","Advanced cancer","Hospital (inpatient)",215,"100 days","54.9 (range: 22-79)",NA,NA,58.6,0.64,0.56,0.72,100
+"78","PPI","External Validation","Ermacora",2019,"Italy","Cancer","Advanced Cancer","Specialist Palliative Care",334,"30 days","Median (range) =72
+(26–99)",NA,NA,47,0.72,0.67,0.77,30
+"79","PPI","External Validation","Hui",2020,"USA","Cancer","Advanced cancer","Specialist Palliative Care",204,"30 days","61.8 (range:25-91)",NA,NA,53.9,0.85,0.78,0.92,30
+"80","PPI","External Validation","Shatri",2021,"Indonesia","Cancer","Advanced cancer","Specialist Palliative Care",160,"3 weeks","50.1 (20-83)",NA,NA,68.1,0.822,0.749,0.895,21
+"81","PPI","External Validation","Kishino",2022,"Japan","Cancer","Head and neck squamous cell carcinoma",NA,59,"30 days","Median (range) =65
+(26–84)",NA,NA,10.1,0.84,0.711,0.969,30
+"82","PaP","External Validation","Maltoni",2012,"Italy","Cancer","Advanced cancer","Specialist Palliative Care",549,"30 days","median 71 (range 18-91)",NA,NA,NA,0.72,0.7,0.73,30
+"83","PaP","External Validation","Kim",2014,"Korea","Cancer","Advanced cancer","Specialist Palliative Care",415,"3 weeks","median 60.7(12.6)",NA,NA,NA,0.65,0.61,0.7,21
+"84","PaP","External Validation","R Mendis",2015,"Australia","Cancer","Advanced cancer","Specialist Palliative Care",644,"30 days","PCU=median 64.6 (Range 18.6 – 93.9) Home-based: median 61.6 (Range 17.2 – 91.6)",NA,NA,NA,0.71,0.68,0.74,30
+"85","PaP","External Validation","Ermacora",2018,"Italy","Cancer","Advanced cancer","Specialist Palliative Care",334,"30 days","median = 72",NA,NA,NA,0.72,0.67,0.77,30
+"86","PaP","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",1422,"30 days","74 (66—81)",NA,NA,NA,0.75,0.73,0.78,30
+"87","PaP","External Validation","Hiratsuka",2022,"Korea","Cancer","Advanced cancer","Specialist Palliative Care",320,"30 days","74 (66—81)",NA,NA,NA,0.66,0.6,0.72,30
+"88","PaP","External Validation","Hiratsuka",2022,"Taiwan","Cancer","Advanced cancer","Specialist Palliative Care",33,"30 days","74 (66—81)",NA,NA,NA,0.67,0.61,0.74,30
+"89","PaP","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",1360,"30 days","72.7(12.2)",72.7,12.2,NA,0.79,0.76,0.81,30
+"90","PaP","External Validation","Hiratsuka",2022,"Korea","Cancer","Advanced cancer","Specialist Palliative Care",268,"30 days","68.8(12.3)",68.8,12.3,NA,0.74,0.67,0.8,30
+"91","PaP","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",1360,"3 weeks","72.7(12.2)",72.7,12.2,NA,0.8,0.78,0.82,21
+"92","PaP","External Validation","Hiratsuka",2022,"Korea","Cancer","Advanced cancer","Specialist Palliative Care",268,"3 weeks","68.8(12.3)",68.8,12.3,NA,0.73,0.67,0.79,21
+"93","PaP","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",1896,"30 days","72.4(12.3)",72.4,12.3,NA,0.84,0.82,0.86,30
+"94","PaP","External Validation","Hiratsuka",2022,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",1896,"60 days","72.4(12.3)",72.4,12.3,NA,0.84,0.82,0.87,60
+"95","PaP","External Validation","Scarpi",2022,"Italy","Cancer","Advanced cancer","Specialist Palliative Care",519,"15 days","71 (range: 18–94)",NA,NA,NA,0.74,0.72,0.75,15
+"96","PaP","External Validation","Baba",2015,"Japan","Cancer","Advanced cancer","Specialist Palliative Care",2361,"21 days","nr",NA,NA,NA,0.866,0.853,0.919,21
+"97","MELD-Na","External Validation","Xun",2014,"China","Organ Failure","acute-on-chronic liver failure","Hospital (inpatient)",77,"3 months","46 (11)",46,11,18.2,0.769,0.659,0.878,90
+"98","MELD-Na","External Validation","Yang",2012,"China","Organ Failure","acute-on-chronic liver failure","Hospital (inpatient)",101,"3 months","43",NA,NA,8.9,0.849,0.764,0.912,90
+"99","MELD-Na","External Validation","Yang",2012,"China","Organ Failure","acute-on-chronic liver failure","Hospital (inpatient)",172,"3 months","40",NA,NA,7.5,0.776,0.707,0.836,90
+"100","MELD-Na","External Validation","Yi",2015,"China","Organ Failure","acute-on-chronic liver failure","Hospital (inpatient)",392,"3 months","45",NA,NA,17.6,0.805,0.76,0.845,90
+"101","MELD-Na","External Validation","Guy",2009,"USA","Organ Failure","Cirrhosis","Hospital (inpatient)",148,"6 months","nr",NA,NA,38.5,0.64,0.59,0.74,180
+"102","PaP","External Validation","Yoon",2013,"Korea","Cancer","Cancer","Specialist Palliative Care",94,"30 days","64.06 (13.67)",64.06,13.67,43.6,0.77,0.67,0.87,30
+"103","PaP","External Validation","Yoon",2021,"Japan","Cancer","Far Advanced Cancer","Specialist Palliative Care",213,"1 month","71.73 (13.63)",71.73,13.63,33.3,0.82,0.76,0.87,30
+"104","PaP","External Validation","Yoon",2021,"Japan","Cancer","Far Advanced Cancer","Specialist Palliative Care",755,"1 month","65.32 (12.7)",65.32,12.7,40.1,0.9,0.87,0.92,30
+"105","PaP","External Validation","Yoon",2021,"Japan","Cancer","Far Advanced Cancer","Specialist Palliative Care",566,"1 month","70.55 (11.96)",70.55,11.96,43.3,0.84,0.8,0.87,30
+"106","BAP-65","External Validation","Echevarria",2016,"UK","Organ Failure","COPD","Hospital (inpatient)",845,"1 month","73.1 (10.3)",73.1,10.3,54.3,0.72,0.68,0.76,30
+"107","BAP-65","External Validation","Gayaf",2021,"Turkey","Organ Failure","COPD","Hospital (inpatient)",141,"1 month","nr",NA,NA,NA,0.691,0.608,0.766,30
+"108","BAP-65","External Validation","Gayaf",2021,"Turkey","Organ Failure","COPD","Hospital (inpatient)",141,"3 months","nr",NA,NA,NA,0.672,0.588,0.749,90
+"109","BAP-65","External Validation","Shi",2019,"China","Organ Failure","COPD","Other",112,"3 months","77.57 (7.22)",77.57,7.22,34.8,0.617,0.506,0.727,90
+"110","DECAF","External Validation","Echevarria",2016,"UK","Organ Failure","COPD","Hospital (inpatient)",845,"1 month","73.1 (10.3)",73.1,10.3,NA,0.79,0.75,0.83,30
+"111","DECAF","External Validation","Gayaf",2021,"Turkey","Organ Failure","COPD","Hospital (inpatient)",141,"1 month","nr",NA,NA,NA,0.663,0.579,0.74,30
+"112","DECAF","External Validation","Gayaf",2021,"Turkey","Organ Failure","COPD","Hospital (inpatient)",141,"3 months","nr",NA,NA,NA,0.743,0.663,0.813,90
+"113","DECAF","External Validation","Shi",2019,"China","Organ Failure","COPD","Other",112,"3 months","77.57 (7.22)",77.57,7.22,34.8,0.777,0.676,0.878,90
+"114","CURB65","External Validation","Echevarria",2016,"UK","Organ Failure","COPD","Hospital (inpatient)",845,"30 days","
+73.1 (SD 10.3)",NA,NA,54.3,0.73,0.69,0.77,30
+"115","CURB65","External Validation","Gayaf",2021,"Turkey","Organ Failure","COPD","Hospital (inpatient)",141,"1 month","nr",NA,NA,NA,0.77,0.691,0.836,30
+"116","CURB65","External Validation","Gayaf",2021,"Turkey","Organ Failure","COPD","Hospital (inpatient)",141,"3 months","nr",NA,NA,NA,0.715,0.633,0.788,90
+"117","CURB65","External Validation","Shi",2019,"China","Organ Failure","COPD","Other",112,"3 months","77.57 (7.22)",77.57,7.22,34.8,0.606,0.489,0.723,90
+"118","MEESI-AHF","External Validation","Miro",2019,"Spain","Organ Failure","Heart Failure","Hospital (outpatient)",4711,"1 month","80.8 (10.2)",80.8,10.2,54.5,0.81,0.79,0.83,30
+"119","MEESI-AHF","External Validation","Wussler",2019,"Switzerland","Organ Failure","Heart Failure","Hospital (outpatient)",1247,"1 month","79",NA,NA,42.2,0.8,0.76,0.84,30
+"120","MEESI-AHF","Internal Validation","Rossello",2020,"Spain","Organ Failure","Heart Failure","Hospital (inpatient)",7755,"1 month","80.5",NA,NA,54.7,0.82,0.8,0.84,30
+"121","PaP without clinician predicted survival","External Validation","De Giglio",2022,"Italy","Cancer","Advanced non–small cell lung cancer, treated with singleagent immunotherap","Hospital (inpatient)",183,"1 month","65 and younger (n = 58) Older than 5 (n = 125)",NA,NA,37.7,0.73,0.61,0.84,30
+"122","PaP without clinician predicted survival","External Validation","De Giglio",2022,"Italy","Cancer","Advanced non–small cell lung cancer, treated with singleagent immunotherap","Hospital (inpatient)",183,"3 months","65 and younger (n = 58) Older than 5 (n = 125)",NA,NA,37.7,0.84,0.72,0.95,90
+"123","PaP without clinician predicted survival","External Validation","Hiratsuka",2022,"Japan","Cancer","far-advanced cancer","Specialist Palliative Care",1422,"1 month","74 (66-81)",NA,NA,48.9,0.75,0.73,0.78,30
+"124","PaP without clinician predicted survival","External Validation","Hiratsuka",2022,"Korea","Cancer","far-advanced cancer","Specialist Palliative Care",320,"1 month","67.5 (59-78)",NA,NA,45.6,0.66,0.6,0.72,30
+"125","PaP without clinician predicted survival","External Validation","Hiratsuka",2022,"Taiwan","Cancer","far-advanced cancer","Specialist Palliative Care",33,"1 month","67(58-79)",NA,NA,46.1,0.67,0.61,0.74,30
+"126","PaP without clinician predicted survival","External Validation","Hui",2016,"United States","Cancer","Advanced Cancer","Hospital (inpatient)",216,"1 month","mean (range): 54.9 (22-79)",NA,NA,58.3,0.78,0.7,0.87,30
+"127","PaP without clinician predicted survival","External Validation","Hui",2016,"United States","Cancer","Advanced Cancer","Hospital (inpatient)",216,"100 days","mean (range): 54.9 (22-79)",NA,NA,58.3,0.68,0.61,0.76,100
+"128","PaP without clinician predicted survival","External Validation","Yoon",2021,"Japan","Cancer","Far Advanced Cancer","Specialist Palliative Care",755,"1 month","65.32 (12.70)",65.32,12.7,40.1,0.815,0.784,0.846,30
+"129","PaP without clinician predicted survival","External Validation","Yoon",2021,"Japan","Cancer","Far Advanced Cancer","Specialist Palliative Care",566,"1 month","70.55(11.96)",70.55,11.96,43.3,0.768,0.73,0.807,30
+"130","PaP without clinician predicted survival","External Validation","Yoon",2021,"Japan","Cancer","Far Advanced Cancer","Specialist Palliative Care",213,"1 month","71.73(13.63)",71.73,13.63,33.3,0.726,0.658,0.793,30
+"131","MELD-Na","External Validation","Allegretti",2019,"USA","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",413,"3 months","56 (11.4)",56,11.4,30,0.767,0.718,0.816,90
+"132","MELD-Na","External Validation","Lee",2021,"USA","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",83,"1 year","nr",NA,NA,42,0.72,0.57,0.88,365
+"133","MELD-Na","Development","Bettinger",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1496,"3 months","57.9 (12.1)",57.9,12.1,NA,0.661,0.614,0.708,90
+"134","MELD-Na","Development","Bettinger",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1496,"6 months","57.9 (12.1)",57.9,12.1,NA,0.649,0.61,0.68,180
+"135","MELD-Na","Internal Validation","Bettinger",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",375,"3 months","58.5 (11.9)",58.5,11.9,NA,0.656,0.582,0.731,90
+"136","MELD-Na","Internal Validation","Bettinger",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",375,"6 months","58.5 (11.9)",58.5,11.9,NA,0.648,0.581,0.719,180
+"137","MELD-Na","External Validation","Sturm",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",880,"1 month","58.1 (12.3)",58.1,12.3,NA,0.673,0.601,0.746,30
+"138","MELD-Na","External Validation","Sturm",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",880,"3 months","58.1 (12.3)",58.1,12.3,NA,0.698,0.647,0.747,90
+"139","MELD-Na","External Validation","Sturm",2021,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",880,"6 months","58.1 (12.3)",58.1,12.3,NA,0.694,0.652,0.736,180
+"140","MELD-Na","External Validation","Bai",2022,"China","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",289,"3.5 years","54.5 (11.5)",54.5,11.5,33.9,0.77,0.68,0.86,1277.5
+"141","MELD-Na","External Validation","Chapin",2022,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1274,"1 month","60.9 (7.9)",60.9,7.9,2.7,0.68,0.62,0.74,30
+"142","MELD-Na","External Validation","Chapin",2022,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1274,"3 months","60.9 (7.9)",60.9,7.9,2.7,0.63,0.59,0.68,90
+"143","MELD-Na","External Validation","Chapin",2022,"Germany","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",1274,"6 months","60.9 (7.9)",60.9,7.9,2.7,0.61,0.57,0.64,180
+"144","MELD-Na","External Validation","Krishnan",2022,"Austria","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",186,"1 month","55.7 (11)",55.7,11,33.3,0.709,0.61,0.808,30
+"145","MELD-Na","External Validation","Krishnan",2022,"Austria","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",186,"3 months","55.7 (11)",55.7,11,33.3,0.73,0.643,0.817,90
+"146","MELD-Na","Development","Furschub",2022,"Austria","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",110,"90 days","57 (50– 63)",NA,NA,23,0.779,0.65,0.91,90
+"147","MELD-Na","External Validation","Zhang",2022,"China","Organ Failure","cirrhotic portal hypertension","Hospital (inpatient)",273,"1 year","53.54 (10.51)",53.54,10.51,29,0.58,0.49,0.61,365
+"148","Bilirubin-Platelet","Internal validation","Bettinger",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",375,"3 months","58.5 (11.9)",58.5,11.9,NA,0.588,0.506,0.669,90
+"149","Bilirubin-Platelet","Internal validation","Bettinger",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",375,"6 months","58.5 (11.9)",58.5,11.9,NA,0.574,0.505,0.643,180
+"150","Bilirubin-Platelet","Development","Furschub",2022,"Austria","Organ Failure","Cirrhosis","Hospital (inpatient)",110,"3 months","mean: 57 (range: 50-63)",NA,NA,23,0.736,0.6,0.88,90
+"151","Child-Pugh score","External Validation","Salerno",2002,"Italy","Organ Failure","Cirrhosis","Hospital (inpatient)",140,"3 months","60.5 (range: 14-76)",NA,NA,35.7,0.7,0.52,0.89,90
+"152","Child-Pugh score","External Validation","Salerno",2002,"Italy","Organ Failure","Cirrhosis","Hospital (inpatient)",140,"6 months","60.5 (range: 14-76)",NA,NA,35.7,0.69,0.56,0.83,180
+"153","Child-Pugh score","External Validation","Angermayr",2003,"Austra","Organ Failure","Cirrhosis","Hospital (inpatient)",475,"3 months","56(10.6)",56,10.6,NA,0.7,0.63,0.77,90
+"154","Child-Pugh score","External Validation","Angermayr",2003,"Austra","Organ Failure","Cirrhosis","Hospital (inpatient)",475,"1 year","56(10.6)",56,10.6,NA,0.66,0.6,0.72,365
+"155","Child-Pugh score","External Validation","Schepke",2003,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",162,"3 months","57 (10.4)",57,10.4,34.6,0.72,0.6,0.84,90
+"156","Child-Pugh score","External Validation","Schepke",2003,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",162,"1 year","58 (10.4)",58,10.4,34.6,0.67,0.57,0.76,365
+"157","Child-Pugh score","External Validation","Schepke",2003,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",162,"3 year","59 (10.4)",59,10.4,NA,0.73,0.63,0.84,1095
+"158","Child-Pugh score","External Validation","Ferral",2004,"America","Organ Failure","Cirrhosis","Hospital (inpatient)",166,"3 months","52.5 (10.6)",52.5,10.6,37.3,0.82,0.73,0.9,90
+"159","Child-Pugh score","External Validation","Tzeng",2009,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",107,"1 month","55.5 (12.33)",55.5,12.33,31,0.74,0.65,0.82,30
+"160","Child-Pugh score","External Validation","Tzeng",2009,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",107,"3 months","55.5 (12.33)",55.5,12.33,31,0.71,0.62,0.8,90
+"161","Child-Pugh score","External Validation","Tzeng",2009,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",107,"1 year","55.5 (12.33)",55.5,12.33,31,0.73,0.64,0.81,365
+"162","Child-Pugh score","External Validation","Ling-min",2009,"China","Organ Failure","Cirrhosis","Other",110,"3 months","46.8 (11.2)",46.8,11.2,11,0.86,0.79,0.92,90
+"163","Child-Pugh score","External Validation","Ling-min",2009,"China","Organ Failure","Cirrhosis","Other",110,"1 year","46.8 (11.2)",46.8,11.2,11,0.74,0.65,0.82,365
+"164","Child-Pugh score","Development","Chen",2013,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",124,"1 year","46(21-88)",NA,NA,45.5,0.76,0.34,1.19,365
+"165","Child-Pugh score","External Validation","Zhang",2014,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",159,"1 year","52 (12)",52,12,29,0.74,0.58,0.9,365
+"166","Child-Pugh score","Development","Bettinger",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",1496,"3 months","57.9 (12.1)",57.9,12.1,NA,0.636,0.6,0.741,90
+"167","Child-Pugh score","Development","Bettinger",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",1496,"6 months","57.9 (12.1)",57.9,12.1,NA,0.632,0.601,0.664,180
+"168","Child-Pugh score","Internal Validation","Bettinger",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",375,"3 months","58.5 (11.9)",58.5,11.9,NA,0.649,0.583,0.715,90
+"169","Child-Pugh score","Internal Validation","Bettinger",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",375,"6 months","58.5 (11.9)",58.5,11.9,NA,0.625,0.565,0.686,180
+"170","Child-Pugh score","External Validation","Kraglund",2021,"Denmark","Organ Failure","Cirrhosis","Hospital (inpatient)",104,"3 months","nr",NA,NA,NA,0.75,0.56,0.94,90
+"171","Child-Pugh score","External Validation","Kraglund",2021,"Denmark","Organ Failure","Cirrhosis","Hospital (inpatient)",104,"6 months","nr",NA,NA,NA,0.72,0.54,0.9,180
+"172","Child-Pugh score","External Validation","Sturm",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",880,"1 month","58.1 (12.3)",58.1,12.3,NA,0.6,0.52,0.68,30
+"173","Child-Pugh score","External Validation","Sturm",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",880,"6 months","58.1 (12.3)",58.1,12.3,NA,0.6,0.56,0.64,180
+"174","Child-Pugh score","External Validation","Wang",2021,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",536,"3 months","nr",NA,NA,NA,0.76,0.65,0.86,90
+"175","Child-Pugh score","External Validation","Wang",2021,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",536,"6 months","nr",NA,NA,NA,0.75,0.66,0.84,180
+"176","Child-Pugh score","External Validation","Wang",2021,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",536,"1 year","nr",NA,NA,NA,0.75,0.68,0.82,365

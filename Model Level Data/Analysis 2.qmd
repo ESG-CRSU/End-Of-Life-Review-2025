@@ -7,7 +7,7 @@ editor: visual
 ```{r}
 library(tidyverse)
 dat <- read.csv("data_cleaned.csv")
-install.packages("rjags")
+
 
 library(metamisc)
 library(dplyr)
