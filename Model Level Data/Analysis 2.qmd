@@ -4,10 +4,19 @@ format: html
 editor: visual
 ---
 
+<<<<<<< HEAD
+---
+title: "Analysis SS"
+format: html
+editor: visual
+---
+
+=======
+>>>>>>> 13a158780ae0bf7664396a04bafc48eb5e2f93de
 ```{r}
 library(tidyverse)
 dat <- read.csv("data_cleaned.csv")
-install.packages("rjags")
+
 
 library(metamisc)
 library(dplyr)
@@ -37,7 +46,10 @@ dropped_datasets <- dat %>%
   distinct(dataset_id) %>%
   anti_join(dat_one_timing %>% distinct(dataset_id), by = "dataset_id")
 
+<<<<<<< HEAD
 print(dropped_datasets)
+=======
+>>>>>>> 13a158780ae0bf7664396a04bafc48eb5e2f93de
 
 #keep only models with 4 or more datasets
 
@@ -54,7 +66,7 @@ models_keep <- model_counts %>%
 final_dat <- dat_one_timing %>%
   filter(model %in% models_keep) 
 
-final_dat
+
 
 
 
@@ -226,4 +238,8 @@ print(summary_table)
 
 write.csv(summary_table, "valmeta_bayesian_prior_summary_by_model.csv", row.names = FALSE)
   
+<<<<<<< HEAD
 ```
+=======
+```
+>>>>>>> 13a158780ae0bf7664396a04bafc48eb5e2f93de
