@@ -4,15 +4,6 @@ format: html
 editor: visual
 ---
 
-<<<<<<< HEAD
----
-title: "Analysis SS"
-format: html
-editor: visual
----
-
-=======
->>>>>>> 13a158780ae0bf7664396a04bafc48eb5e2f93de
 ```{r}
 library(tidyverse)
 dat <- read.csv("data_cleaned.csv")
@@ -237,9 +228,5 @@ summary_table <- bind_rows(lapply(names(valmeta_bayes_prior_results), function(m
 print(summary_table)
 
 write.csv(summary_table, "valmeta_bayesian_prior_summary_by_model.csv", row.names = FALSE)
-  
-<<<<<<< HEAD
 ```
-=======
-```
->>>>>>> 13a158780ae0bf7664396a04bafc48eb5e2f93de
+

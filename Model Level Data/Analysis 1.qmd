@@ -32,9 +32,9 @@ dat <- dat %>%
 
 ```
 
-# Setting
+## Setting
 
-All Categorised Settings:
+### All Categorised Settings:
 
 ``` {r}
 
@@ -88,7 +88,7 @@ legend("bottomright",
 title("Subgroup Analysis of Clinical Setting for C-Statistic of All Models")
 ```
 
-Specialist Palliative Care vs Non-specialist:
+### Specialist Palliative Care vs Non-specialist:
 
 ``` {r}
 
@@ -146,7 +146,9 @@ title("Subgroup Analysis of Clinical Setting for C-Statistic of All Models")
 
 
 
-# Condition
+## Condition
+
+### Condition Group
 
 ``` {r}
 
@@ -198,7 +200,82 @@ legend("bottomright",
 title("Subgroup Analysis of Condition Group for C-Statistic of All Models")
 ```
 
-# Continent
+### Specific Condition
+
+``` {r}
+
+dat <- dat %>%
+  mutate(
+    condition2 = case_when(
+      str_detect(condition, "Advanced cancer")   ~ "Advanced Cancer",
+      str_detect(condition, "Advanced cancer patients")   ~ "Advanced Cancer",
+      str_detect(condition, "Advanced cancer patients with palliative care" )   ~ "Advanced Cancer",
+      str_detect(condition, "advanced cancer")   ~ "Advanced Cancer",
+      str_detect(condition, "Far Advanced Cancer")   ~ "Advanced Cancer",
+      str_detect(condition, "far-advanced cancer" )   ~ "Advanced Cancer",
+      str_detect(condition, "Incurable cancer")  ~ "Advanced Cancer",
+      str_detect(condition, "Advanced non–small cell lung cancer, treated with singleagent immunotherap")   ~ "Lung Cancer",
+      str_detect(condition, "Advanced non–small cell lung cancer")   ~ "Lung Cancer",
+       str_detect(condition, "Head and neck squamous cell carcinoma")   ~ "Head and Neck Cancer",
+      str_detect(condition, "Mixed chronic diseases including Heart failure, respiratory disease, renal\nfailure, chronic liver disease, and nneurological disease (stroke).")   ~ "Mixed",
+      str_detect(condition, "Gastrointestinal, respiratory, genitourinary, and others")   ~ "Mixed",
+      str_detect(condition, "acute-on-chronic liver failure")  ~ "Liver Failure",
+      str_detect(condition, "cirrhotic portal hypertension") ~ "Liver Failure",
+      str_detect(condition, "Cirrhosis"   ) ~ "Liver Failure",
+      .default = condition
+    )
+  )
+
+
+### fit one random-effects model per subgroup
+subgroups <- split(dat, dat$condition2)
+res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
+
+### pull out pooled estimate, CI, PI and k for each subgroup
+est   <- sapply(res.list, function(x) x$est)
+ci.lb <- sapply(res.list, function(x) x$ci.lb)
+ci.ub <- sapply(res.list, function(x) x$ci.ub)
+pi.lb <- sapply(res.list, function(x) x$pi.lb)
+pi.ub <- sapply(res.list, function(x) x$pi.ub)
+k     <- sapply(res.list, function(x) x$numstudies)
+
+n <- length(res.list)
+slabs <- paste0(names(res.list), " (k = ", k, ")")
+
+### make sure the x-axis is wide enough for the (wider) prediction intervals
+xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
+xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
+```
+
+``` {r}
+#| fig-width: 7
+#| fig-height: !expr 1.5 + 0.55 * n
+#| fig-dpi: 300
+
+par(mar = c(4, 4, 2, 2))
+
+forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+       slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
+       xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition (k = no. studies)")
+
+### add prediction intervals as dotted whiskers around each diamond
+rows <- n:1   # forest() plots the first element at the top
+segments(pi.lb, rows, pi.ub, rows, lty = "dotted", lwd = 1.3)
+
+### legend distinguishing the two interval types
+legend("bottomright",
+       legend = c("Pooled estimate (95% CI)", "95% Prediction interval"),
+       pch    = c(18, NA),
+       lty    = c(1, 3),
+       lwd    = c(1.5, 1.3),
+       pt.cex = c(1.5, NA),
+       bty    = "n",
+       cex    = 0.8)
+title("Subgroup Analysis of Condition for C-Statistic of All Models")
+```
+
+## Continent
 
 ``` {r}
 
@@ -276,6 +353,62 @@ legend("bottomright",
 title("Subgroup Analysis of Continent for C-Statistic of All Models")
 ```
 
+## Model
+
+``` {r}
+
+### fit one random-effects model per subgroup
+subgroups <- split(dat, dat$model)
+res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
+
+### pull out pooled estimate, CI, PI and k for each subgroup
+est   <- sapply(res.list, function(x) x$est)
+ci.lb <- sapply(res.list, function(x) x$ci.lb)
+ci.ub <- sapply(res.list, function(x) x$ci.ub)
+pi.lb <- sapply(res.list, function(x) x$pi.lb)
+pi.ub <- sapply(res.list, function(x) x$pi.ub)
+k     <- sapply(res.list, function(x) x$numstudies)
+
+n <- length(res.list)
+slabs <- paste0(names(res.list), " (k = ", k, ")")
+
+### make sure the x-axis is wide enough for the (wider) prediction intervals
+xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
+xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
+```
+
+``` {r}
+#| fig-width: 7
+#| fig-height: !expr 1.5 + 0.55 * n
+#| fig-dpi: 300
+
+par(mar = c(4, 4, 2, 2))
+
+forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+       slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
+       xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
+
+### add prediction intervals as dotted whiskers around each diamond
+rows <- n:1   # forest() plots the first element at the top
+segments(pi.lb, rows, pi.ub, rows, lty = "dotted", lwd = 1.3)
+
+### legend distinguishing the two interval types
+legend("bottomright",
+       legend = c("Pooled estimate (95% CI)", "95% Prediction interval"),
+       pch    = c(18, NA),
+       lty    = c(1, 3),
+       lwd    = c(1.5, 1.3),
+       pt.cex = c(1.5, NA),
+       bty    = "n",
+       cex    = 0.8)
+title("Subgroup Analysis of Model for C-Statistic of All Models")
+```
+
+# Meta-regression
+
+## Age
+
 ``` {r}
 fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
 
@@ -284,12 +417,32 @@ agedata$mean_age <- dat$mean_age
 
 meta_age <- rma(yi = theta, sei = theta.se, mods = ~ mean_age, method = "REML", data = agedata)
 
-meta_age
-
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_age, mod = "mean_age",
         transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
         xlab = "Age",
+        ylab = "C-Statistic",
+        pi = TRUE,                # add prediction interval band alongside the CI
+        shade = TRUE,             # shaded CI region
+       # label = TRUE,             # label individual study bubbles
+       # legend = TRUE,
+        bty = "l", las = 1)
+```
+
+## Sex
+
+``` {r}
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+
+sexdata <- fit$data # transformed c-statistic effect sizes
+sexdata$female <- dat$female
+
+meta_sex <- rma(yi = theta, sei = theta.se, mods = ~ female, method = "REML", data = sexdata)
+
+### bubble plot, back-transformed to the original c-statistic scale
+regplot(meta_sex, mod = "female",
+        transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
+        xlab = "% of validation population female",
         ylab = "C-Statistic",
         pi = TRUE,                # add prediction interval band alongside the CI
         shade = TRUE,             # shaded CI region
