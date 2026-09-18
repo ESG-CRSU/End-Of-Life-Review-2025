@@ -1,10 +1,17 @@
 ---
 title: "Analysis SS"
-format: html
-editor: visual
+format: 
+    pdf: default
+    html: default
+execute:
+    warning: false
+    echo: false
+knitr:
+  opts_chunk:
+    dev: "cairo_pdf"
 ---
 
-```{r}
+```{r data load and tidy}
 library(tidyverse)
 dat <- read.csv("data_cleaned.csv")
 
@@ -37,10 +44,7 @@ dropped_datasets <- dat %>%
   distinct(dataset_id) %>%
   anti_join(dat_one_timing %>% distinct(dataset_id), by = "dataset_id")
 
-<<<<<<< HEAD
 print(dropped_datasets)
-=======
->>>>>>> 13a158780ae0bf7664396a04bafc48eb5e2f93de
 
 #keep only models with 4 or more datasets
 
@@ -56,9 +60,9 @@ models_keep <- model_counts %>%
  
 final_dat <- dat_one_timing %>%
   filter(model %in% models_keep) 
+```
 
-
-
+``` {r freqAnalysis}
 
 
 #run frequentist meta-analyses and produce forest plots for each of the remaining models 
@@ -84,10 +88,10 @@ for (m in models) {
   
  fname <- paste0("valmeta_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png")
   png(fname, width = 1000, height = 700, res = 120)
-  print(plot(res))   # plot.valmeta returns a ggplot object, so wrap in print() inside png()
+  print(plot(res, title=paste0(gsub("[^A-Za-z0-9]", " ", m), " ", "Model")))   # plot.valmeta returns a ggplot object, so wrap in print() inside png()
   dev.off()  
    
-   
+   plot(res, title=paste0(gsub("[^A-Za-z0-9]", " ", m), " ", "Model"))
     
 }
 
@@ -111,6 +115,11 @@ summary_table <- bind_rows(lapply(names(valmeta_results), function(m) {
 print(summary_table)
 
 write.csv(summary_table, "valmeta_summary_by_model.csv", row.names = FALSE)
+
+```
+
+``` {r bayesAnalysis}
+#|eval:false
 
 #Fit bayesian MA with uniform prior 
 

@@ -32,7 +32,7 @@ eol_data[c("n", "female", "AUC")] <- lapply(eol_data[c("n", "female", "AUC")], a
 # separate mean and sd for age
 
 eol_data <- eol_data %>%
-  extract(
+  tidyr::extract(
     age,
     into = c("mean_age", "sd_age"),
     regex = "^\\s*([0-9]+\\.?[0-9]*)\\s*\\(\\s*([0-9]+\\.?[0-9]*)\\s*\\)\\s*$",
@@ -75,5 +75,7 @@ eol_data <- eol_data %>%
   ))
 
 eol_data <- eol_data[eol_data$timing != "In-Hospital" & eol_data$timing != "In-hospital",]
+
+eol_data$study_type[eol_data$study_type == "Internal validation"] <- "Internal Validation"
 
 write.csv(eol_data, "data_cleaned.csv")
