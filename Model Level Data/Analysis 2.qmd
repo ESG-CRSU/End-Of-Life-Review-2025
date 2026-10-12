@@ -74,25 +74,53 @@ models <- unique(final_dat$model)
 valmeta_results <- list()
 
 for (m in models) {
- 
+
   dat_m <- final_dat %>% filter(model == m)
- 
-  res <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, method="REML", N=n, data=dat_m, slab=author)
-  
-   valmeta_results[[m]] <- res
-   
-   cat("\n\n============================\n")
+
+  res <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci,
+                 method = "REML", N = n, data = dat_m, slab = author)
+
+  valmeta_results[[m]] <- res
+
+  cat("\n\n============================\n")
   cat("Model:", m, "\n")
   cat("============================\n")
-   print(summary(res))
+  print(summary(res))
+
+  ##### Code to change order of studies to be alphabetical - used AI, difficult to do for valmeta
   
- fname <- paste0("valmeta_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png")
+  p <- plot(res, title = paste0(gsub("[^A-Za-z0-9]", " ", m), " Model"))
+
+  d <- p$data
+  old_order <- d$order                       # keep the original positions
+  is_study  <- d$scat == 1
+  
+  study_pos     <- sort(d$order[is_study])
+  alpha_studies <- sort(as.character(d$study[is_study]), decreasing = TRUE)
+  new_order     <- d$order
+  new_order[is_study] <- study_pos[match(as.character(d$study[is_study]), alpha_studies)]
+  
+  # Plot-level data
+  p$data$order <- new_order
+  
+  # Layer-level data: remap old order -> new order
+  for (i in seq_along(p$layers)) {
+    ld <- p$layers[[i]]$data
+    if (is.data.frame(ld) && "order" %in% names(ld)) {
+      ld$order <- new_order[match(ld$order, old_order)]
+      p$layers[[i]]$data <- ld
+    }
+  }
+  
+  # Axis labels
+  p <- p + ggplot2::scale_x_continuous(breaks = new_order, labels = as.character(d$study))
+
+  #####
+  
+  fname <- paste0("valmeta_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png")
   png(fname, width = 1000, height = 700, res = 120)
-  print(plot(res, title=paste0(gsub("[^A-Za-z0-9]", " ", m), " ", "Model")))   # plot.valmeta returns a ggplot object, so wrap in print() inside png()
-  dev.off()  
-   
-   plot(res, title=paste0(gsub("[^A-Za-z0-9]", " ", m), " ", "Model"))
-    
+  print(p)
+  dev.off()
 }
 
 #Produce a summary table of results

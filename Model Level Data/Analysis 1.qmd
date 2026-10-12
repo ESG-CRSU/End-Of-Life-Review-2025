@@ -533,3 +533,47 @@ regplot(meta_sex, mod = "female",
        # legend = TRUE,
         bty = "l", las = 1)
 ```
+
+## Number of Items
+
+``` {r}
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+
+itemdata <- fit$data # transformed c-statistic effect sizes
+itemdata$no_items <- dat$no_items
+
+meta_items <- rma(yi = theta, sei = theta.se, mods = ~ no_items, method = "REML", data = itemdata)
+
+### bubble plot, back-transformed to the original c-statistic scale
+regplot(meta_items, mod = "no_items",
+        transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
+        xlab = "number of items in model",
+        ylab = "C-Statistic",
+        pi = TRUE,                # add prediction interval band alongside the CI
+        shade = TRUE,             # shaded CI region
+       # label = TRUE,             # label individual study bubbles
+       # legend = TRUE,
+        bty = "l", las = 1)
+```
+
+## Study Year
+
+``` {r}
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+
+yeardata <- fit$data # transformed c-statistic effect sizes
+yeardata$year <- dat$year
+
+meta_year <- rma(yi = theta, sei = theta.se, mods = ~ year, method = "REML", data = yeardata)
+
+### bubble plot, back-transformed to the original c-statistic scale
+regplot(meta_year, mod = "year",
+        transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
+        xlab = "Year of Model Validation",
+        ylab = "C-Statistic",
+        pi = TRUE,                # add prediction interval band alongside the CI
+        shade = TRUE,             # shaded CI region
+       # label = TRUE,             # label individual study bubbles
+       # legend = TRUE,
+        bty = "l", las = 1)
+```

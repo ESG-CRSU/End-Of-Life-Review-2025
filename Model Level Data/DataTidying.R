@@ -22,7 +22,8 @@ selection <- c(
   female = "% female",
   AUC = "Discrimination (AUC/c-index)",
   lower_ci = "Confidence interval (lower)",
-  upper_ci = "Confidence interval (upper)"
+  upper_ci = "Confidence interval (upper)",
+  no_items = "Number of items in model"
 )
 
 eol_data <- select(raw_data, all_of(selection))
