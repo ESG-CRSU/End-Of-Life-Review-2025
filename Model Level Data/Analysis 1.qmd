@@ -77,6 +77,10 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
 par(mar = c(4, 4, 2, 2))
 
+  fname <- file.path("plots", paste0("subgroup_study_type.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
+
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
@@ -150,6 +154,10 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
 par(mar = c(4, 4, 2, 2))
 
+  fname <- file.path("plots", paste0("subgroup_setting_1.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
+
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
@@ -206,6 +214,10 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
 par(mar = c(4, 4, 2, 2))
 
+  fname <- file.path("plots", paste0("subgroup_setting_2.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
+
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
@@ -261,6 +273,10 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-dpi: 300
 
 par(mar = c(4, 4, 2, 2))
+
+  fname <- file.path("plots", paste0("subgroup_condition_group.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
 
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
@@ -336,6 +352,10 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-dpi: 300
 
 par(mar = c(4, 4, 2, 2))
+
+  fname <- file.path("plots", paste0("subgroup_condition.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
 
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
@@ -415,10 +435,14 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
 par(mar = c(4, 4, 2, 2))
 
+  fname <- file.path("plots", paste0("subgroup_continent.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
+
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Continent (k = no. studies)")
 
 ### add prediction intervals as dotted whiskers around each diamond
 rows <- n:1   # forest() plots the first element at the top
@@ -467,6 +491,10 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
 par(mar = c(4, 4, 2, 2))
 
+  fname <- file.path("plots", paste0("subgroup_model.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
+
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
@@ -500,6 +528,10 @@ agedata$mean_age <- dat$mean_age
 
 meta_age <- rma(yi = theta, sei = theta.se, mods = ~ mean_age, method = "REML", data = agedata)
 
+  fname <- file.path("plots", paste0("metareg_age.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
+
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_age, mod = "mean_age",
         transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
@@ -521,6 +553,10 @@ sexdata <- fit$data # transformed c-statistic effect sizes
 sexdata$female <- dat$female
 
 meta_sex <- rma(yi = theta, sei = theta.se, mods = ~ female, method = "REML", data = sexdata)
+
+  fname <- file.path("plots", paste0("metareg_sex.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
 
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_sex, mod = "female",
@@ -544,6 +580,10 @@ itemdata$no_items <- dat$no_items
 
 meta_items <- rma(yi = theta, sei = theta.se, mods = ~ no_items, method = "REML", data = itemdata)
 
+  fname <- file.path("plots", paste0("metareg_items.png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
+
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_items, mod = "no_items",
         transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
@@ -556,24 +596,50 @@ regplot(meta_items, mod = "no_items",
         bty = "l", las = 1)
 ```
 
-## Study Year
+## Study Year by Model
 
 ``` {r}
-fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+library(metamisc)
+library(metafor)
 
-yeardata <- fit$data # transformed c-statistic effect sizes
-yeardata$year <- dat$year
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci,
+               N = n, slab = author, data = dat)
 
-meta_year <- rma(yi = theta, sei = theta.se, mods = ~ year, method = "REML", data = yeardata)
+yeardata <- fit$data
+yeardata$year  <- dat$year
+yeardata$model <- dat$model
 
-### bubble plot, back-transformed to the original c-statistic scale
-regplot(meta_year, mod = "year",
-        transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
-        xlab = "Year of Model Validation",
-        ylab = "C-Statistic",
-        pi = TRUE,                # add prediction interval band alongside the CI
-        shade = TRUE,             # shaded CI region
-       # label = TRUE,             # label individual study bubbles
-       # legend = TRUE,
-        bty = "l", las = 1)
+groups <- split(yeardata, yeardata$model)
+
+dir.create("plots", showWarnings = FALSE)
+
+fits <- lapply(names(groups), function(g) {
+  d <- groups[[g]]
+
+  if (nrow(d) < 3 || length(unique(d$year)) < 2) {
+    message("Skipping '", g, "': too few studies or no variation in year")
+    return(NULL)
+  }
+
+  res <- tryCatch(
+    rma(yi = theta, sei = theta.se, mods = ~ year, method = "REML", data = d),
+    error = function(e) { message("Model failed for '", g, "': ", e$message); NULL }
+  )
+  if (is.null(res)) return(NULL)
+
+  fname <- file.path("plots", paste0("metareg_", gsub("[^A-Za-z0-9_-]", "_", g), ".png"))
+
+  png(fname, width = 2000, height = 1600, res = 300)
+  regplot(res, mod = "year",
+          transf = plogis,
+          xlab = "Year of Model Validation",
+          ylab = "C-Statistic",
+          main = paste0(g, " (k = ", res$k, ")"),
+          pi = TRUE, shade = TRUE,
+          bty = "l", las = 1)
+  dev.off()
+
+  res
+})
+names(fits) <- names(groups)
 ```

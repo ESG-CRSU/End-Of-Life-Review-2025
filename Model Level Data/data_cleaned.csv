@@ -150,7 +150,7 @@ neurological disease (stroke).","Hospital (inpatient)",108,"6 months","72.81 (8.
 "139","Child-Pugh score","External Validation","Tzeng",2009,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",107,"1 year","55.5 (12.33)",55.5,12.33,31,0.73,0.64,0.81,5,365
 "140","Child-Pugh score","External Validation","Ling-min",2009,"China","Organ Failure","Cirrhosis","Other",110,"3 months","46.8 (11.2)",46.8,11.2,11,0.86,0.79,0.92,5,90
 "141","Child-Pugh score","External Validation","Ling-min",2009,"China","Organ Failure","Cirrhosis","Other",110,"1 year","46.8 (11.2)",46.8,11.2,11,0.74,0.65,0.82,5,365
-"142","Child-Pugh score","Development","Chen",2013,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",124,"1 year","46(21-88)",NA,NA,45.5,0.76,0.34,1.19,5,365
+"142","Child-Pugh score","Development","Chen",2013,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",124,"1 year","46(21-88)",NA,NA,45.5,0.76,0.34,NA,5,365
 "143","Child-Pugh score","External Validation","Zhang",2014,"China","Organ Failure","Cirrhosis","Hospital (inpatient)",159,"1 year","52 (12)",52,12,29,0.74,0.58,0.9,5,365
 "144","Child-Pugh score","Development","Bettinger",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",1496,"3 months","57.9 (12.1)",57.9,12.1,NA,0.636,0.6,0.741,5,90
 "145","Child-Pugh score","Development","Bettinger",2021,"Germany","Organ Failure","Cirrhosis","Hospital (inpatient)",1496,"6 months","57.9 (12.1)",57.9,12.1,NA,0.632,0.601,0.664,5,180
