@@ -12,6 +12,10 @@ knitr:
 ---
 
 ``` {r}
+save_plots <- interactive()   # FALSE when rendering with Quarto
+
+
+
 fulldat <- read.csv("data_cleaned.csv")
 
 library(metamisc)
@@ -50,7 +54,7 @@ summary(m$fit)
 
 
 
-### fit one random-effects model per subgroup
+## fit one random-effects model per subgroup
 subgroups <- split(fulldat, fulldat$study_type)
 res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
 
@@ -75,11 +79,13 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-height: !expr 1.5 + 0.55 * n
 #| fig-dpi: 300
 
-par(mar = c(4, 4, 2, 2))
+
 
   fname <- file.path("plots", paste0("subgroup_study_type.png"))
 
   png(fname, width = 2000, height = 1600, res = 300)
+  
+  par(mar = c(4, 4, 2, 2))
 
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
@@ -152,16 +158,20 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-height: !expr 1.5 + 0.55 * n
 #| fig-dpi: 300
 
+
+
+  fname <- file.path("plots", "subgroup_setting_1.png")
+
+if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
 par(mar = c(4, 4, 2, 2))
-
-  fname <- file.path("plots", paste0("subgroup_setting_1.png"))
-
-  png(fname, width = 2000, height = 1600, res = 300)
 
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Clinical Setting (k = no. studies)")
+
+
 
 ### add prediction intervals as dotted whiskers around each diamond
 rows <- n:1   # forest() plots the first element at the top
@@ -177,6 +187,8 @@ legend("bottomright",
        bty    = "n",
        cex    = 0.8)
 title("Subgroup Analysis of Clinical Setting for C-Statistic of All Models")
+
+if (save_plots) dev.off()
 ```
 
 ### Specialist Palliative Care vs Non-specialist:
@@ -212,12 +224,14 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-height: !expr 1.5 + 0.55 * n
 #| fig-dpi: 300
 
-par(mar = c(4, 4, 2, 2))
+
 
   fname <- file.path("plots", paste0("subgroup_setting_2.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
 
+  par(mar = c(4, 4, 2, 2))
+  
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
@@ -237,6 +251,8 @@ legend("bottomright",
        bty    = "n",
        cex    = 0.8)
 title("Subgroup Analysis of Clinical Setting for C-Statistic of All Models")
+
+if (save_plots) dev.off()
 ```
 
 
@@ -272,16 +288,20 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-height: !expr 1.5 + 0.55 * n
 #| fig-dpi: 300
 
-par(mar = c(4, 4, 2, 2))
+
 
   fname <- file.path("plots", paste0("subgroup_condition_group.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+par(mar = c(4, 4, 2, 2))
 
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
+
+
 
 ### add prediction intervals as dotted whiskers around each diamond
 rows <- n:1   # forest() plots the first element at the top
@@ -297,6 +317,8 @@ legend("bottomright",
        bty    = "n",
        cex    = 0.8)
 title("Subgroup Analysis of Condition Group for C-Statistic of All Models")
+
+if (save_plots) dev.off()
 ```
 
 ### Specific Condition
@@ -351,16 +373,20 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-height: !expr 1.5 + 0.55 * n
 #| fig-dpi: 300
 
-par(mar = c(4, 4, 2, 2))
+
 
   fname <- file.path("plots", paste0("subgroup_condition.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+par(mar = c(4, 4, 2, 2))
 
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition (k = no. studies)")
+
+
 
 ### add prediction intervals as dotted whiskers around each diamond
 rows <- n:1   # forest() plots the first element at the top
@@ -376,6 +402,8 @@ legend("bottomright",
        bty    = "n",
        cex    = 0.8)
 title("Subgroup Analysis of Condition for C-Statistic of All Models")
+
+if (save_plots) dev.off()
 ```
 
 ## Continent
@@ -433,16 +461,20 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-height: !expr 1.5 + 0.55 * n
 #| fig-dpi: 300
 
-par(mar = c(4, 4, 2, 2))
+
 
   fname <- file.path("plots", paste0("subgroup_continent.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+par(mar = c(4, 4, 2, 2))
 
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Continent (k = no. studies)")
+
+
 
 ### add prediction intervals as dotted whiskers around each diamond
 rows <- n:1   # forest() plots the first element at the top
@@ -458,6 +490,8 @@ legend("bottomright",
        bty    = "n",
        cex    = 0.8)
 title("Subgroup Analysis of Continent for C-Statistic of All Models")
+
+if (save_plots) dev.off()
 ```
 
 ## Model
@@ -489,16 +523,20 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 #| fig-height: !expr 1.5 + 0.55 * n
 #| fig-dpi: 300
 
-par(mar = c(4, 4, 2, 2))
+
 
   fname <- file.path("plots", paste0("subgroup_model.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+par(mar = c(4, 4, 2, 2))
 
 forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
+
+
 
 ### add prediction intervals as dotted whiskers around each diamond
 rows <- n:1   # forest() plots the first element at the top
@@ -514,6 +552,8 @@ legend("bottomright",
        bty    = "n",
        cex    = 0.8)
 title("Subgroup Analysis of Model for C-Statistic of All Models")
+
+if (save_plots) dev.off()
 ```
 
 # Meta-regression
@@ -530,7 +570,7 @@ meta_age <- rma(yi = theta, sei = theta.se, mods = ~ mean_age, method = "REML", 
 
   fname <- file.path("plots", paste0("metareg_age.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
 
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_age, mod = "mean_age",
@@ -542,6 +582,9 @@ regplot(meta_age, mod = "mean_age",
        # label = TRUE,             # label individual study bubbles
        # legend = TRUE,
         bty = "l", las = 1)
+
+if (save_plots) dev.off()
+
 ```
 
 ## Sex
@@ -556,7 +599,7 @@ meta_sex <- rma(yi = theta, sei = theta.se, mods = ~ female, method = "REML", da
 
   fname <- file.path("plots", paste0("metareg_sex.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
 
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_sex, mod = "female",
@@ -568,6 +611,9 @@ regplot(meta_sex, mod = "female",
        # label = TRUE,             # label individual study bubbles
        # legend = TRUE,
         bty = "l", las = 1)
+
+if (save_plots) dev.off()
+
 ```
 
 ## Number of Items
@@ -582,7 +628,7 @@ meta_items <- rma(yi = theta, sei = theta.se, mods = ~ no_items, method = "REML"
 
   fname <- file.path("plots", paste0("metareg_items.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
 
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_items, mod = "no_items",
@@ -594,6 +640,8 @@ regplot(meta_items, mod = "no_items",
        # label = TRUE,             # label individual study bubbles
        # legend = TRUE,
         bty = "l", las = 1)
+
+if (save_plots) dev.off()
 ```
 
 ## Study Year by Model
@@ -627,9 +675,9 @@ fits <- lapply(names(groups), function(g) {
   )
   if (is.null(res)) return(NULL)
 
-  fname <- file.path("plots", paste0("metareg_", gsub("[^A-Za-z0-9_-]", "_", g), ".png"))
+  fname <- file.path("plots", paste0("metareg_date_", gsub("[^A-Za-z0-9_-]", "_", g), ".png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
   regplot(res, mod = "year",
           transf = plogis,
           xlab = "Year of Model Validation",
@@ -637,9 +685,35 @@ fits <- lapply(names(groups), function(g) {
           main = paste0(g, " (k = ", res$k, ")"),
           pi = TRUE, shade = TRUE,
           bty = "l", las = 1)
-  dev.off()
+ if (save_plots) dev.off()
 
   res
 })
 names(fits) <- names(groups)
+```
+
+``` {r}
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+
+yeardata <- fit$data # transformed c-statistic effect sizes
+yeardata$year <- dat$year
+
+meta_year <- rma(yi = theta, sei = theta.se, mods = ~ year, method = "REML", data = yeardata)
+
+fname <- file.path("plots", paste0("metareg_date_all.png"))
+
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+### bubble plot, back-transformed to the original c-statistic scale
+regplot(meta_year, mod = "year",
+        transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
+        xlab = "Year of Model Validation",
+        ylab = "C-Statistic",
+        pi = TRUE,                # add prediction interval band alongside the CI
+        shade = TRUE,             # shaded CI region
+       # label = TRUE,             # label individual study bubbles
+       # legend = TRUE,
+        bty = "l", las = 1)
+
+if (save_plots) dev.off()
 ```
