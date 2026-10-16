@@ -18,6 +18,8 @@ save_plots <- interactive()   # FALSE when rendering with Quarto
 
 fulldat <- read.csv("data_cleaned.csv")
 
+fulldat <- fulldat[fulldat$X!=142,]
+
 library(metamisc)
 library(dplyr)
 library(metafor)
@@ -83,7 +85,7 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
   fname <- file.path("plots", paste0("subgroup_study_type.png"))
 
-  png(fname, width = 2000, height = 1600, res = 300)
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
   
   par(mar = c(4, 4, 2, 2))
 
@@ -114,15 +116,81 @@ legend("bottomright",
        bty    = "n",
        cex    = 0.8)
 title("Subgroup Analysis of Type Of Study for C-Statistic of All Models")
+
+if (save_plots) dev.off()
 ```
 
 ``` {r funnel}
+
+library(ggplot2)
+
 ds <- m$data
+ds$age <- fulldat$mean_age
 ds$n.total <- fulldat$n
 
+ds$label <- ds$age
+ds$label[is.na(ds$label)] <- "NA"
+
+xl <- range(ds$theta) + c(-0.2, 0.2)    # shared limits so the two plots line up
+yl <- range(ds$n.total)
+
+# funnel plot unadjusted
 fat_test <- fat(b=ds$theta, b.se=ds$theta.se, method="M-FIV", n.total=ds$n.total)
 fat_test
-plot(fat_test)
+
+  fname <- file.path("plots", paste0("funnel_unadjusted.png"))
+
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+plot(fat_test, xlab="Logit C-Statistic") +
+  coord_cartesian(xlim = xl, ylim = yl) +
+  geom_text(data = ds, aes(x = fat_test$model$data$y, y = fat_test$model$data$x, label = age),
+            hjust = -0.15, size = 3) +
+  theme_bw()
+
+if (save_plots) dev.off()
+
+# meta-regression with age as a moderator (logit c-statistic scale)
+reg <- rma(yi = theta, sei = theta.se, mods = ~ age, data = ds, ni = n.total,
+           slab = label, method = "REML", test = "knha")
+
+
+
+
+
+
+
+# age-adjusted asymmetry test, using sample size as predictor
+# (analogous to M-FIV, with age in the model as well)
+regtest(reg, predictor = "ni", ni = ds$n.total)
+
+# add median age
+
+# funnel plot of the residuals, i.e. adjusted for age
+
+used <- ds[reg$not.na, ]          # studies actually in the model (those with non-missing age)
+rs   <- rstandard(reg)            # data frame: resid, se, z
+
+pd <- data.frame(
+  study = used$label,
+  resid = rs$resid,               # age-adjusted residual (logit scale)
+  z     = rs$z,                   # standardized residual
+  n     = used$n.total
+)
+
+  fname <- file.path("plots", paste0("funnel_adjusted.png"))
+
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+ggplot(pd, aes(x = resid, y = n)) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_point() +
+  # geom_text(data = pd, aes(label = study),
+  #           hjust = -0.15, size = 3) +
+  labs(x = "Age-adjusted residual (Logit C-statistic)", y = "Sample size") +
+  theme_bw()
+
+if (save_plots) dev.off()
 ```
 
 ## Setting
@@ -134,7 +202,7 @@ plot(fat_test)
 
 
 ### fit one random-effects model per subgroup
-subgroups <- split(dat, dat$setting)
+subgroups <- split(fulldat, fulldat$setting)
 res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
 
 ### pull out pooled estimate, CI, PI and k for each subgroup
@@ -195,12 +263,12 @@ if (save_plots) dev.off()
 
 ``` {r}
 
-dat$setting2 <- dat$setting
-dat$setting2[dat$setting2 != "Specialist Palliative Care" & !is.na(dat$setting2)] <- "Non-Specialist Care"
+fulldat$setting2 <- fulldat$setting
+fulldat$setting2[fulldat$setting2 != "Specialist Palliative Care" & !is.na(fulldat$setting2)] <- "Non-Specialist Care"
 
 
 ### fit one random-effects model per subgroup
-subgroups <- split(dat, dat$setting2)
+subgroups <- split(fulldat, fulldat$setting2)
 res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
 
 ### pull out pooled estimate, CI, PI and k for each subgroup
@@ -264,7 +332,7 @@ if (save_plots) dev.off()
 ``` {r}
 
 ### fit one random-effects model per subgroup
-subgroups <- split(dat, dat$condition_group)
+subgroups <- split(fulldat, fulldat$condition_group)
 res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
 
 ### pull out pooled estimate, CI, PI and k for each subgroup
@@ -325,7 +393,7 @@ if (save_plots) dev.off()
 
 ``` {r}
 
-dat <- dat %>%
+fulldat <- fulldat %>%
   mutate(
     condition2 = case_when(
       str_detect(condition, "Advanced cancer")   ~ "Advanced Cancer",
@@ -349,7 +417,7 @@ dat <- dat %>%
 
 
 ### fit one random-effects model per subgroup
-subgroups <- split(dat, dat$condition2)
+subgroups <- split(fulldat, fulldat$condition2)
 res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
 
 ### pull out pooled estimate, CI, PI and k for each subgroup
@@ -410,7 +478,7 @@ if (save_plots) dev.off()
 
 ``` {r}
 
-dat <- dat %>%
+fulldat <- fulldat %>%
   mutate(
     continent = case_when(
       str_detect(country, "Portugal")   ~ "Europe",
@@ -437,7 +505,7 @@ dat <- dat %>%
   )
 
 ### fit one random-effects model per subgroup
-subgroups <- split(dat, dat$continent)
+subgroups <- split(fulldat, fulldat$continent)
 res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
 
 ### pull out pooled estimate, CI, PI and k for each subgroup
@@ -499,7 +567,7 @@ if (save_plots) dev.off()
 ``` {r}
 
 ### fit one random-effects model per subgroup
-subgroups <- split(dat, dat$model)
+subgroups <- split(fulldat, fulldat$model)
 res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
 
 ### pull out pooled estimate, CI, PI and k for each subgroup
@@ -561,10 +629,10 @@ if (save_plots) dev.off()
 ## Age
 
 ``` {r}
-fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=fulldat)
 
 agedata <- fit$data # transformed c-statistic effect sizes
-agedata$mean_age <- dat$mean_age
+agedata$mean_age <- fulldat$mean_age
 
 meta_age <- rma(yi = theta, sei = theta.se, mods = ~ mean_age, method = "REML", data = agedata)
 
@@ -590,10 +658,10 @@ if (save_plots) dev.off()
 ## Sex
 
 ``` {r}
-fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=fulldat)
 
 sexdata <- fit$data # transformed c-statistic effect sizes
-sexdata$female <- dat$female
+sexdata$female <- fulldat$female
 
 meta_sex <- rma(yi = theta, sei = theta.se, mods = ~ female, method = "REML", data = sexdata)
 
@@ -619,10 +687,10 @@ if (save_plots) dev.off()
 ## Number of Items
 
 ``` {r}
-fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=fulldat)
 
 itemdata <- fit$data # transformed c-statistic effect sizes
-itemdata$no_items <- dat$no_items
+itemdata$no_items <- fulldat$no_items
 
 meta_items <- rma(yi = theta, sei = theta.se, mods = ~ no_items, method = "REML", data = itemdata)
 
@@ -651,11 +719,11 @@ library(metamisc)
 library(metafor)
 
 fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci,
-               N = n, slab = author, data = dat)
+               N = n, slab = author, data = fulldat)
 
 yeardata <- fit$data
-yeardata$year  <- dat$year
-yeardata$model <- dat$model
+yeardata$year  <- fulldat$year
+yeardata$model <- fulldat$model
 
 groups <- split(yeardata, yeardata$model)
 
@@ -693,10 +761,10 @@ names(fits) <- names(groups)
 ```
 
 ``` {r}
-fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=dat)
+fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=fulldat)
 
 yeardata <- fit$data # transformed c-statistic effect sizes
-yeardata$year <- dat$year
+yeardata$year <- fulldat$year
 
 meta_year <- rma(yi = theta, sei = theta.se, mods = ~ year, method = "REML", data = yeardata)
 

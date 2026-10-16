@@ -5,9 +5,12 @@ format:
     html: default
 execute:
     warning: false
+    echo: false
 ---
 
 ``` {r}
+save_plots <- interactive()
+
 library(knitr)
 library(dplyr)
 library(kableExtra)
@@ -24,14 +27,21 @@ Data <- read.csv("Data Clean.csv")
 # Condition Groups of Interest
 
 ``` {r Condition Groups}
+
 Data$Condition.group.of.interest %>%
     table() %>%
     kbl(col.names = c("Condition Group", "Number of reviews")) %>%
     kable_minimal()
 
+fname <- file.path("plots/condition_groups.png")
+
+if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
 ggplot(Data, aes(x = Condition.group.of.interest)) + geom_histogram(stat = "count") +
      ylab("Number of reviews") + 
      theme_bw()
+
+if (save_plots) dev.off()
 ```
 
 
@@ -58,27 +68,49 @@ CountryCount %>%
     kbl(col.names = c("Number of studies from country included", "Country")) %>%
     kable_minimal()
 
+fname <- file.path("plots/countries.png")
+
+if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
 ggplot(CountryCount, aes(x = reorder(Country, Frequency), y = Frequency)) +
      geom_col() +
      xlab("Countries") +
      ylab("Number of studies included from country") +
      theme_bw()
+
+if (save_plots) dev.off()
 ```
 
 
 ```{r}
-Data2 <- Data %>% mutate(id = row_number())
+Data2 <- Data %>%
+  arrange(start.year) %>%
+  mutate(id = row_number(),
+         clipped = !is.na(start.year) & start.year < 1950.1,
+         start.plot = pmax(start.year, 1950.1))
+
+fname <- file.path("plots/search_dates.png")
+
+if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+
 
 ggplot(Data2, aes(y = id)) +
-  geom_segment(aes(x = start.year, 
-                   xend = finish.year, 
-                   yend = id)) +
-  labs(x = "Search Dates(Year)", y = "Reviews") +
+  # Normal segments
+  geom_segment(data = filter(Data2, !clipped),
+               aes(x = start.plot, xend = finish.year, yend = id)) +
+  # Segments starting before 1950: arrowhead at the left end
+  geom_segment(data = filter(Data2, clipped),
+               aes(x = finish.year, xend = start.plot, yend = id),
+               arrow = arrow(length = unit(0.15, "cm"), type = "closed")) +
+  labs(x = "Search Dates (Year)", y = "Reviews", title="Search Dates for Included Systematic Reviews") +
   theme_bw() +
-    xlim(1950, 2030) +
-    ylim(1,25) + 
-    theme(axis.ticks.y = element_blank(),
-          axis.text.y = element_blank())
+  scale_x_continuous(breaks = seq(1950, 2020, 10)) +
+  ylim(1, 25) +
+  theme(axis.ticks.y = element_blank(),
+        axis.text.y = element_blank())
+
+if (save_plots) dev.off()
 ```
 
 ```{r}
@@ -104,10 +136,16 @@ SettingCount %>%
     kbl(col.names = c("Number of studies with setting included", "Setting")) %>%
     kable_minimal()
 
+fname <- file.path("plots/settings.png")
+
+if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
 ggplot(SettingCount, aes(x = reorder(Setting, Frequency), y = Frequency)) + geom_col() +
     ylab("Study setting") +
     xlab("Setting") +
     theme_bw()
+
+if (save_plots) dev.off()
 ```
 
 
