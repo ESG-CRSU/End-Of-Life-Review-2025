@@ -148,6 +148,100 @@ write.csv(summary_table, "valmeta_summary_by_model.csv", row.names = FALSE)
 
 ```
 
+``` {r freqAnalysis subgroup}
+
+## Same as above but subgrouped by condition
+
+library(metamisc)
+library(metafor)
+library(dplyr)
+
+grouped_forest <- function(dat_m, title,
+                           xlim = c(-0.3, 1.6), alim = c(0.4, 1)) {
+
+  # 1. study-level effect sizes (logit scale), carried over with labels
+  fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci,
+                 N = n, slab = author, data = dat_m)
+  d <- fit$data
+  stopifnot(nrow(d) == nrow(dat_m))          # row-order assumption
+  d$slab  <- as.character(dat_m$author)
+  d$group <- as.character(dat_m$condition_group)
+  d <- d[!is.na(d$theta) & !is.na(d$theta.se), ]
+
+  # back-transformed study estimates and CIs
+  z <- qnorm(0.975)
+  d$est <- plogis(d$theta)
+  d$lb  <- plogis(d$theta - z * d$theta.se)
+  d$ub  <- plogis(d$theta + z * d$theta.se)
+
+  # alphabetical within each condition_group
+  d   <- d[order(d$group, d$slab), ]
+  grp <- unique(d$group)
+  ks  <- table(factor(d$group, levels = grp))
+
+  # 2. row layout, top to bottom: header, studies, pooled row, blank
+  total <- sum(ks) + 3 * length(grp) - 1
+  study_rows <- numeric(nrow(d))
+  y <- total; pos <- 0
+  layout <- list()
+  for (g in grp) {
+    k <- ks[[g]]
+    idx <- pos + seq_len(k)
+    study_rows[idx] <- (y - 1):(y - k)
+    layout[[g]] <- list(header = y, pooled = y - k - 1, idx = idx)
+    y <- y - k - 3
+    pos <- pos + k
+  }
+
+  # 3. draw studies
+  par(mar = c(4, 1, 2, 1))
+  forest(x = d$est, ci.lb = d$lb, ci.ub = d$ub, slab = d$slab,
+         rows = study_rows, ylim = c(-1, total + 3),
+         xlim = xlim, alim = alim, at = seq(alim[1], 1, by = 0.1),
+         refline = 0.5, pch = 15, psize = 1, cex = 0.85,
+         xlab = "C-Statistic", header = TRUE)
+
+  # 4. per-subgroup header and pooled estimate (+ dotted prediction interval)
+  for (g in grp) {
+    L  <- layout[[g]]
+    dg <- d[L$idx, ]
+    text(xlim[1], L$header, g, pos = 4, font = 4, cex = 0.9)
+
+    if (nrow(dg) < 2) next                    # can't pool a single study
+    res <- tryCatch(rma(yi = theta, sei = theta.se, data = dg, method = "REML"),
+                    error = function(e) NULL)
+    if (is.null(res)) next
+
+    pr <- predict(res, transf = plogis)
+    addpoly(x = pr$pred, ci.lb = pr$ci.lb, ci.ub = pr$ci.ub,
+            rows = L$pooled, mlab = paste0("Pooled (k = ", nrow(dg), ")"),
+            cex = 0.85)
+    if (!is.na(pr$pi.lb))
+      segments(pr$pi.lb, L$pooled, pr$pi.ub, L$pooled, lty = "dotted", lwd = 1.3)
+  }
+  title(title)
+}
+
+dir.create("plots", showWarnings = FALSE)
+
+for (m in unique(final_dat$model)) {
+  dat_m <- final_dat %>% filter(model == m, !is.na(condition_group))
+  ttl   <- paste0(gsub("[^A-Za-z0-9]", " ", m), " Model")
+
+  grouped_forest(dat_m, ttl)                   # into the document / Plots pane
+
+  if (save_plots) {
+    h <- 1.5 + 0.22 * (nrow(dat_m) + 3 * n_distinct(dat_m$condition_group))
+    fname <- file.path("plots", paste0("grouped_forest_",
+                                       gsub("[^A-Za-z0-9]", "_", m), ".png"))
+    png(fname, width = 8, height = h, units = "in", res = 300)
+    grouped_forest(dat_m, ttl)
+    invisible(dev.off())
+  }
+}
+
+```
+
 ``` {r bayesAnalysis}
 #|eval:false
 
