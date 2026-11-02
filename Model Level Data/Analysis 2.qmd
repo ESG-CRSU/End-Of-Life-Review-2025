@@ -1,5 +1,5 @@
 ---
-title: "Analysis SS"
+title: "Analysis 2"
 format: 
     pdf: default
     html: default
@@ -64,23 +64,76 @@ final_dat <- dat_one_timing %>%
   filter(model %in% models_keep) 
 ```
 
-``` {r freqAnalysis}
+``` {r freqAnalysis 1}
+library(metafor)
 
+model_forest <- function(res, dat_m, title, xlim = c(-0.5, 1.7)) {
 
-#run frequentist meta-analyses and produce forest plots for each of the remaining models 
+  # study-level effect sizes (logit scale) with labels
+  d <- res$data
+  stopifnot(nrow(d) == nrow(dat_m))
+  d$slab <- as.character(dat_m$author)
+  d <- d[!is.na(d$theta) & !is.na(d$theta.se), ]
 
+  # back-transform study estimates and CIs
+  z <- qnorm(0.975)
+  d$est <- plogis(d$theta)
+  d$lb  <- plogis(d$theta - z * d$theta.se)
+  d$ub  <- plogis(d$theta + z * d$theta.se)
+
+  # alphabetical, first study at the top
+  d <- d[order(tolower(d$slab)), ]
+  n_st <- nrow(d)                      # not "n", to avoid clashing with the sample-size column
+
+  par(mar = c(6.5, 4, 2, 2))      # extra bottom margin for the legend
+
+  metafor::forest(x = d$est, ci.lb = d$lb, ci.ub = d$ub,
+                  slab = d$slab, rows = n_st:1,
+                  pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
+                  xlim = xlim, ylim = c(-1, n_st + 3),
+                  xlab = "C-Statistic", refline = 0.5,
+                  cex = 0.9, cex.lab = 1, cex.axis = 0.9,
+                  header = "Study")
+
+  # pooled estimate: diamond point, solid CI with end caps, dotted PI
+  points(res$est, 0, pch = 18, cex = 1.5)
+  segments(res$ci.lb, 0, res$ci.ub, 0)
+  if (!is.na(res$pi.lb))
+    segments(res$pi.lb, 0, res$pi.ub, 0, lty = "dotted", lwd = 1.3)
+  arrows(res$ci.lb, 0, res$ci.ub, 0, angle = 90, code = 3, length = 0.03)
+
+  text(par("usr")[1], 0, paste0("Pooled (k = ", res$numstudies, ")"),
+       pos = 4, cex = 0.9)
+  text(par("usr")[2], 0,
+       sprintf("%.2f [%.2f, %.2f]", res$est, res$ci.lb, res$ci.ub),
+       pos = 2, cex = 0.9)
+
+  legend("bottomright",
+       legend = c("Pooled estimate (95% CI)", "95% Prediction interval"),
+       pch = c(18, NA), lty = c(1, 3), lwd = c(1.5, 1.3),
+       pt.cex = c(1.5, NA), bty = "n", cex = 0.8,
+       inset = c(0, -0.2),
+       xpd = TRUE)
+
+  title(title)
+}
 
 final_dat %>% count(model, name = "n_datasets_used")
 models <- unique(final_dat$model)
 
 valmeta_results <- list()
+dir.create("plots", showWarnings = FALSE)
 
 for (m in models) {
 
   dat_m <- final_dat %>% filter(model == m)
 
-  res <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci,
-                 method = "REML", N = n, data = dat_m, slab = author)
+  res <- tryCatch(
+    valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci,
+            method = "REML", N = n, data = dat_m, slab = author),
+    error = function(e) { message("valmeta failed for '", m, "': ", e$message); NULL }
+  )
+  if (is.null(res)) next
 
   valmeta_results[[m]] <- res
 
@@ -89,40 +142,19 @@ for (m in models) {
   cat("============================\n")
   print(summary(res))
 
-  ##### Code to change order of studies to be alphabetical - used AI, difficult to do for valmeta
-  
-  p <- plot(res, title = paste0(gsub("[^A-Za-z0-9]", " ", m), " Model"))
+  ttl <- paste0("Forest Plot of C-Statistics for the\n",
+              gsub("[^A-Za-z0-9]", " ", m), " Model")
 
-  d <- p$data
-  old_order <- d$order                       # keep the original positions
-  is_study  <- d$scat == 1
-  
-  study_pos     <- sort(d$order[is_study])
-  alpha_studies <- sort(as.character(d$study[is_study]), decreasing = TRUE)
-  new_order     <- d$order
-  new_order[is_study] <- study_pos[match(as.character(d$study[is_study]), alpha_studies)]
-  
-  # Plot-level data
-  p$data$order <- new_order
-  
-  # Layer-level data: remap old order -> new order
-  for (i in seq_along(p$layers)) {
-    ld <- p$layers[[i]]$data
-    if (is.data.frame(ld) && "order" %in% names(ld)) {
-      ld$order <- new_order[match(ld$order, old_order)]
-      p$layers[[i]]$data <- ld
-    }
+  model_forest(res, dat_m, ttl)                 # into the document / Plots pane
+
+  if (save_plots) {
+    h <- 1.5 + 0.22 * (nrow(dat_m) + 3)
+    fname <- file.path("plots", paste0("valmeta_forest_",
+                                       gsub("[^A-Za-z0-9]", "_", m), ".png"))
+    png(fname, width = 7, height = h, units = "in", res = 300)
+    model_forest(res, dat_m, ttl)
+    invisible(dev.off())
   }
-  
-  # Axis labels
-  p <- p + ggplot2::scale_x_continuous(breaks = new_order, labels = as.character(d$study))
-
-  #####
-  
-  fname <- file.path("plots", paste0("valmeta_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png"))
-  if (save_plots) png(fname, width = 1000, height = 700, res = 120)
-  print(p)
-  if (save_plots) dev.off()
 }
 
 #Produce a summary table of results
@@ -145,8 +177,8 @@ summary_table <- bind_rows(lapply(names(valmeta_results), function(m) {
 print(summary_table)
 
 write.csv(summary_table, "valmeta_summary_by_model.csv", row.names = FALSE)
-
 ```
+
 
 ``` {r freqAnalysis subgroup}
 
@@ -195,7 +227,7 @@ grouped_forest <- function(dat_m, title,
 
   # 3. draw studies
   par(mar = c(4, 1, 2, 1))
-  forest(x = d$est, ci.lb = d$lb, ci.ub = d$ub, slab = d$slab,
+  metafor::forest(x = d$est, ci.lb = d$lb, ci.ub = d$ub, slab = d$slab,
          rows = study_rows, ylim = c(-1, total + 3),
          xlim = xlim, alim = alim, at = seq(alim[1], 1, by = 0.1),
          refline = 0.5, pch = 15, psize = 1, cex = 0.85,
@@ -241,125 +273,3 @@ for (m in unique(final_dat$model)) {
 }
 
 ```
-
-``` {r bayesAnalysis}
-#|eval:false
-
-#Fit bayesian MA with uniform prior 
-
-
-
-# final_dat %>% count(model, name = "n_datasets_used")
-# models <- unique(final_dat$model)
-# 
-# valmeta_bayes_results <- list()
-# 
-# for (m in models) {
-#  
-#   dat_m <- final_dat %>% filter(model == m)
-#  
-#   res <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, method="BAYES",pars=list( sample=10000), N=n, data=dat_m, slab=author)
-#   
-#    valmeta_bayes_results[[m]] <- res
-#    
-#    cat("\n\n============================\n")
-#   cat("Model(Bayesian MA):", m, "\n")
-#   cat("============================\n")
-#    print(res)
-#   
-#  fname <- paste0("valmeta_bayes_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png")
-#   png(fname, width = 1000, height = 700, res = 120)
-#   print(plot(res))   # plot.valmeta returns a ggplot object, so wrap in print() inside png()
-#   dev.off()  
-#    
-#    fname_conv <- paste0("valmeta_bayes_convergence_", gsub("[^A-Za-z0-9]", "_", m), ".png")
-#   png(fname_conv, width = 1000, height = 700, res = 120)
-#   plot(res$fit, vars = "mu.tobs")  # trace + density for pooled effect; adjust var name if needed
-#   dev.off()
-#     
-# }
-# #Produce a summary table of results
-# 
-# summary_table <- bind_rows(lapply(names(valmeta_bayes_results), function(m) {
-#   res <- valmeta_bayes_results[[m]]
-#  
-#   data.frame(
-#     model        = m,
-#     k_datasets   = nrow(res$data),
-#     pooled_cstat = round(res$est, 3),
-#     ci_lower     = round(res$ci.lb, 3),
-#     ci_upper     = round(res$ci.ub, 3),
-#     pi_lower     = round(res$pi.lb, 3),   # prediction interval
-#     pi_upper     = round(res$pi.ub, 3)
-#   )
-# }))
-#  
-# print(summary_table)
-# 
-# write.csv(summary_table, "valmeta_bayesian_summary_by_model.csv", row.names = FALSE)
-# 
-# 
-# #Fit a truncated student t prior 
-# 
-# pars.model <- list(hp.tau.dist="dhalft",
-# hp.tau.sigma=0.5,
-# hp.tau.min=0,
-# hp.tau.max=10,
-# hp.tau.df=3)
-# 
-# 
-# 
-# final_dat %>% count(model, name = "n_datasets_used")
-# models <- unique(final_dat$model)
-# 
-# valmeta_bayes_prior_results <- list()
-# 
-# 
-# for (m in models) {
-#  
-#   dat_m <- final_dat %>% filter(model == m)
-#  
-#   res <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, method="BAYES",pars=pars.model, N=n, data=dat_m, slab=author)
-#   
-#    valmeta_bayes_prior_results[[m]] <- res
-#    
-#    cat("\n\n============================\n")
-#   cat("Model(Bayesian MA):", m, "\n")
-#   cat("============================\n")
-#    print(res)
-#   
-#  fname <- paste0("valmeta_bayes_prior_forest_", gsub("[^A-Za-z0-9]", "_", m), ".png")
-#   png(fname, width = 1000, height = 700, res = 120)
-#   print(plot(res))   # plot.valmeta returns a ggplot object, so wrap in print() inside png()
-#   dev.off()  
-#    
-#    fname_conv <- paste0("valmeta_bayes_prior_convergence_", gsub("[^A-Za-z0-9]", "_", m), ".png")
-#   png(fname_conv, width = 1000, height = 700, res = 120)
-#   plot(res$fit, vars = "mu.tobs")  # trace + density for pooled effect; adjust var name if needed
-#   dev.off()
-#     
-# }
-# 
-# 
-# 
-# #Produce a summary table of results
-# 
-# summary_table <- bind_rows(lapply(names(valmeta_bayes_prior_results), function(m) {
-#   res <- valmeta_bayes_prior_results[[m]]
-#  
-#   data.frame(
-#     model        = m,
-#     k_datasets   = nrow(res$data),
-#     pooled_cstat = round(res$est, 3),
-#     ci_lower     = round(res$ci.lb, 3),
-#     ci_upper     = round(res$ci.ub, 3),
-#     pi_lower     = round(res$pi.lb, 3),   # prediction interval
-#     pi_upper     = round(res$pi.ub, 3)
-#   )
-# }))
-#  
-# print(summary_table)
-# 
-# write.csv(summary_table, "valmeta_bayesian_prior_summary_by_model.csv", row.names = FALSE)
-```
-

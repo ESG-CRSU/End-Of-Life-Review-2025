@@ -71,6 +71,8 @@ eol_data <- eol_data %>%
                           "PCU and hospice" ~ "Specialist Palliative Care",
                           "PCU inpatient" ~ "Specialist Palliative Care",
                           "Home palliative care" ~ "Specialist Palliative Care",
+                          "Palliative care units, hospital based palliative care teams and home based palliative care services" ~ "Specialist Palliative Care",
+                          "Cancer Centre (Specialist Palliative Care)" ~ "Specialist Palliative Care",
                           "Hospital, ambulatory, palliative care and palliative medical oncology" ~ "Specialist Palliative Care",
                           .default = setting
   ))

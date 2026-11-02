@@ -18,6 +18,8 @@ save_plots <- interactive()   # FALSE when rendering with Quarto
 
 fulldat <- read.csv("data_cleaned.csv")
 
+sixmonth <- fulldat[fulldat$timing_days==180.0,]
+
 fulldat <- fulldat[fulldat$X!=142,]
 
 library(metamisc)
@@ -37,6 +39,14 @@ dat <- dat %>%
   ungroup()
 
 fulldat <- fulldat %>%
+  group_by(model, author, setting, country, n, study_type) %>%
+  slice_max(order_by = timing_days, n = 1) %>%
+  ungroup()
+
+
+
+
+sixmonth <- sixmonth %>%
   group_by(model, author, setting, country, n) %>%
   slice_max(order_by = timing_days, n = 1) %>%
   ungroup()
@@ -47,7 +57,7 @@ fulldat <- fulldat %>%
 
 ``` {r}
 m <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=X, data = fulldat)
-summary(m$fit)
+m
 ```
 
 ## Study Type
@@ -89,9 +99,9 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
   
   par(mar = c(4, 4, 2, 2))
 
-forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
-       xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
+       xlim = c(-0.5,1.7), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Type of Study (k = no. studies)")
 
 
@@ -105,6 +115,10 @@ points(m$est, 0, pch = 18, cex = 1.5)
 segments(m$ci.lb, 0, m$ci.ub, 0)
 segments(m$pi.lb, 0, m$pi.ub, 0, lty = "dotted", lwd = 1.3)
 text(par("usr")[1], 0, paste0("All studies (k = ", m$numstudies, ")"), pos = 4, cex = 0.9)
+arrows(m$ci.lb, 0, m$ci.ub, 0, angle = 90, code = 3, length = 0.03)
+text(par("usr")[2], 0,
+     sprintf("%.2f [%.2f, %.2f]", m$est, m$ci.lb, m$ci.ub),
+     pos = 2, cex = 0.9)
 
 ### legend distinguishing the two interval types
 legend("bottomright",
@@ -115,10 +129,91 @@ legend("bottomright",
        pt.cex = c(1.5, NA),
        bty    = "n",
        cex    = 0.8)
-title("Subgroup Analysis of Type Of Study for C-Statistic of All Models")
+title("Forest Plot of C-Statistics for all\n Prognostic Models Subgrouped by Study Type")
 
 if (save_plots) dev.off()
 ```
+
+## Six months only
+
+``` {r}
+s <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=X, data = sixmonth)
+s
+```
+
+``` {r}
+
+
+
+## fit one random-effects model per subgroup
+subgroups <- split(sixmonth, sixmonth$study_type)
+res.list  <- lapply(subgroups, function(d) valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data = d))
+
+### pull out pooled estimate, CI, PI and k for each subgroup
+est   <- sapply(res.list, function(x) x$est)
+ci.lb <- sapply(res.list, function(x) x$ci.lb)
+ci.ub <- sapply(res.list, function(x) x$ci.ub)
+pi.lb <- sapply(res.list, function(x) x$pi.lb)
+pi.ub <- sapply(res.list, function(x) x$pi.ub)
+k     <- sapply(res.list, function(x) x$numstudies)
+
+n <- length(res.list)
+slabs <- paste0(names(res.list), " (k = ", k, ")")
+
+### make sure the x-axis is wide enough for the (wider) prediction intervals
+xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
+xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
+```
+
+``` {r}
+#| fig-width: 7
+#| fig-height: !expr 1.5 + 0.55 * n
+#| fig-dpi: 300
+
+
+
+  fname <- file.path("plots", paste0("6month_subgroup_study_type.png"))
+
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+  
+  par(mar = c(4, 4, 2, 2))
+
+metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+       slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
+       xlim = c(-0.5,1.7), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Type of Study (k = no. studies)")
+
+
+
+### add prediction intervals as dotted whiskers around each diamond
+rows <- n:1   # forest() plots the first element at the top
+segments(pi.lb, rows, pi.ub, rows, lty = "dotted", lwd = 1.3)
+
+# Add pooled estimate for all studies
+points(s$est, 0, pch = 18, cex = 1.5)
+segments(s$ci.lb, 0, s$ci.ub, 0)
+segments(s$pi.lb, 0, s$pi.ub, 0, lty = "dotted", lwd = 1.3)
+text(par("usr")[1], 0, paste0("All studies (k = ", s$numstudies, ")"), pos = 4, cex = 0.9)
+arrows(s$ci.lb, 0, s$ci.ub, 0, angle = 90, code = 3, length = 0.03)
+text(par("usr")[2], 0,
+     sprintf("%.2f [%.2f, %.2f]", s$est, s$ci.lb, s$ci.ub),
+     pos = 2, cex = 0.9)
+
+### legend distinguishing the two interval types
+legend("bottomright",
+       legend = c("Pooled estimate (95% CI)", "95% Prediction interval"),
+       pch    = c(18, NA),
+       lty    = c(1, 3),
+       lwd    = c(1.5, 1.3),
+       pt.cex = c(1.5, NA),
+       bty    = "n",
+       cex    = 0.8)
+title("Forest Plot of C-Statistics for all Prognostic Models\n Exclusively at 6 months Subgrouped by Study Type")
+
+if (save_plots) dev.off()
+```
+
+# Funnel plot
 
 ``` {r funnel}
 
@@ -144,8 +239,8 @@ fat_test
 
 plot(fat_test, xlab="Logit C-Statistic") +
   coord_cartesian(xlim = xl, ylim = yl) +
-  geom_text(data = ds, aes(x = fat_test$model$data$y, y = fat_test$model$data$x, label = age),
-            hjust = -0.15, size = 3) +
+ # geom_text(data = ds, aes(x = fat_test$model$data$y, y = fat_test$model$data$x, label = age),
+ #           hjust = -0.15, size = 3) +
   theme_bw()
 
 if (save_plots) dev.off()
@@ -234,7 +329,7 @@ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
 
 par(mar = c(4, 4, 2, 2))
 
-forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Clinical Setting (k = no. studies)")
@@ -300,7 +395,7 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
   par(mar = c(4, 4, 2, 2))
   
-forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Clinical Setting (k = no. studies)")
@@ -364,7 +459,7 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
 par(mar = c(4, 4, 2, 2))
 
-forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
@@ -395,23 +490,35 @@ if (save_plots) dev.off()
 
 fulldat <- fulldat %>%
   mutate(
+    condition_clean = str_squish(condition),   # trims and collapses stray whitespace
     condition2 = case_when(
-      str_detect(condition, "Advanced cancer")   ~ "Advanced Cancer",
-      str_detect(condition, "Advanced cancer patients")   ~ "Advanced Cancer",
-      str_detect(condition, "Advanced cancer patients with palliative care" )   ~ "Advanced Cancer",
-      str_detect(condition, "advanced cancer")   ~ "Advanced Cancer",
-      str_detect(condition, "Far Advanced Cancer")   ~ "Advanced Cancer",
-      str_detect(condition, "far-advanced cancer" )   ~ "Advanced Cancer",
-      str_detect(condition, "Incurable cancer")  ~ "Advanced Cancer",
-      str_detect(condition, "Advanced non–small cell lung cancer, treated with singleagent immunotherap")   ~ "Lung Cancer",
-      str_detect(condition, "Advanced non–small cell lung cancer")   ~ "Lung Cancer",
-       str_detect(condition, "Head and neck squamous cell carcinoma")   ~ "Head and Neck Cancer",
-      str_detect(condition, "Mixed chronic diseases including Heart failure, respiratory disease, renal\nfailure, chronic liver disease, and nneurological disease (stroke).")   ~ "Mixed",
-      str_detect(condition, "Gastrointestinal, respiratory, genitourinary, and others")   ~ "Mixed",
-      str_detect(condition, "acute-on-chronic liver failure")  ~ "Liver Failure",
-      str_detect(condition, "cirrhotic portal hypertension") ~ "Liver Failure",
-      str_detect(condition, "Cirrhosis"   ) ~ "Liver Failure",
-      .default = condition
+      condition_clean %in% c(
+        "Cancer",
+        "Gastrointestinal, respiratory, genitourinary, and others"
+      ) ~ "Mixed Cancer",
+
+      condition_clean %in% c(
+        "Advanced cancer", "Advanced Cancer", "advanced cancer",
+        "Terminal cancer", "Advanced cancer patients",
+        "Advanced cancer patients with palliative care",
+        "Far Advanced Cancer", "far-advanced cancer", "Incurable cancer"
+      ) ~ "Advanced Cancer",
+
+      condition_clean %in% c(
+        "Liver failure", "HCC", "acute-on-chronic liver failure",
+        "cirrhotic portal hypertension", "Cirrhosis"
+      ) ~ "Liver Failure",
+
+      condition_clean %in% c(
+        "Advanced non–small cell lung cancer",
+        "Advanced non–small cell lung cancer, treated with singleagent immunotherap"
+      ) ~ "Lung Cancer",
+
+      condition_clean == "Head and neck squamous cell carcinoma" ~ "Head and Neck Cancer",
+
+      condition_clean == "Mixed chronic diseases including Heart failure, respiratory disease, renal failure, chronic liver disease, and neurological disease (stroke)." ~ "Mixed",
+
+      .default = condition_clean
     )
   )
 
@@ -449,7 +556,7 @@ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
 
 par(mar = c(4, 4, 2, 2))
 
-forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition (k = no. studies)")
@@ -472,6 +579,104 @@ legend("bottomright",
 title("Subgroup Analysis of Condition for C-Statistic of All Models")
 
 if (save_plots) dev.off()
+```
+
+### Combined Condition and Condition Group
+
+```{r}
+# --- 1. fit both levels ---------------------------------------------------
+fit_by <- function(var) {
+  lapply(split(fulldat, fulldat[[var]]), function(d)
+    valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci,
+            N = n, slab = author, data = d))
+}
+extract <- function(res.list) {
+  data.frame(
+    name  = names(res.list),
+    est   = sapply(res.list, function(x) x$est),
+    ci.lb = sapply(res.list, function(x) x$ci.lb),
+    ci.ub = sapply(res.list, function(x) x$ci.ub),
+    pi.lb = sapply(res.list, function(x) x$pi.lb),
+    pi.ub = sapply(res.list, function(x) x$pi.ub),
+    k     = sapply(res.list, function(x) x$numstudies),
+    row.names = NULL)
+}
+
+cond <- extract(fit_by("condition2"))
+grp  <- extract(fit_by("condition_group"))
+
+# which group each condition belongs to
+cond_map <- unique(fulldat[, c("condition2", "condition_group")])
+stopifnot(!anyDuplicated(cond_map$condition2))   # each condition in exactly one group
+cond$group <- cond_map$condition_group[match(cond$name, cond_map$condition2)]
+
+# --- 2. YOUR ORDER: edit these ---------------------------------------------
+group_order <- c("Cancer", "Organ Failure", "Neurodegenerative disease")   # top to bottom; use your real labels
+# optional: also fix the order of conditions within groups (otherwise alphabetical)
+# cond_order <- c("Condition 1", "Condition 2", ...)
+```
+
+```{r}
+#| fig-width: 7
+#| fig-height: !expr 1.5 + 0.25 * (nrow(cond) + 3 * length(group_order))
+
+plot_combined <- function() {
+  xlim <- c(-0.5, 1.5); alim <- c(0.4, 1)
+
+  # row layout, top to bottom: header, conditions, pooled row, blank
+  nc    <- sapply(group_order, function(g) sum(cond$group == g))
+  total <- sum(nc + 3)
+  y <- total
+  cond_rows <- numeric(0); cond_idx <- integer(0)
+  hdr_rows <- pooled_rows <- numeric(length(group_order))
+
+  for (i in seq_along(group_order)) {
+    g  <- group_order[i]
+    ci <- which(cond$group == g)
+    ci <- if (exists("cond_order")) ci[order(match(cond$name[ci], cond_order))]
+          else ci[order(cond$name[ci])]
+    hdr_rows[i]    <- y
+    cond_rows      <- c(cond_rows, (y - 1):(y - length(ci)))
+    cond_idx       <- c(cond_idx, ci)
+    pooled_rows[i] <- y - length(ci) - 1
+    y <- y - length(ci) - 3
+  }
+  cd <- cond[cond_idx, ]
+
+  par(mar = c(4, 1, 2, 1))
+  metafor::forest(x = cd$est, ci.lb = cd$ci.lb, ci.ub = cd$ci.ub,
+         slab = paste0("   ", cd$name, " (k = ", cd$k, ")"),
+         rows = cond_rows, ylim = c(0, total + 3),
+         xlim = xlim, alim = alim, at = seq(0.4, 1, by = 0.1),
+         refline = 0.5, pch = 15, psize = 1, cex = 0.85,
+         xlab = "C-Statistic", header = "Condition (k = no. studies)")
+  segments(cd$pi.lb, cond_rows, cd$pi.ub, cond_rows, lty = "dotted", lwd = 1.3)
+
+  # group headers and pooled diamonds
+  gd <- grp[match(group_order, grp$name), ]
+  text(xlim[1], hdr_rows, group_order, pos = 4, font = 2, cex = 0.9)
+  metafor::addpoly(x = gd$est, ci.lb = gd$ci.lb, ci.ub = gd$ci.ub,
+         rows = pooled_rows, cex = 0.85,
+         mlab = paste0("Pooled: ", group_order, " (k = ", gd$k, ")"))
+  segments(gd$pi.lb, pooled_rows, gd$pi.ub, pooled_rows, lty = "dotted", lwd = 1.3)
+
+  legend("bottomright",
+         legend = c("Pooled estimate (95% CI)", "95% Prediction interval"),
+         pch = c(18, NA), lty = c(1, 3), lwd = c(1.5, 1.3),
+         pt.cex = c(1.5, NA), bty = "n", cex = 0.8)
+  title("Condition and Condition Group C-Statistic, All Models")
+}
+
+plot_combined()                                   # into the document
+
+if (save_plots) {
+  dir.create("plots", showWarnings = FALSE)
+  png("plots/subgroup_condition_combined.png", width = 7,
+      height = 1.5 + 0.25 * (nrow(cond) + 3 * length(group_order)),
+      units = "in", res = 300)
+  plot_combined()
+  invisible(dev.off())
+}
 ```
 
 ## Continent
@@ -537,7 +742,7 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
 par(mar = c(4, 4, 2, 2))
 
-forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Continent (k = no. studies)")
@@ -599,7 +804,7 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 
 par(mar = c(4, 4, 2, 2))
 
-forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
+metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
        cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
@@ -653,6 +858,8 @@ regplot(meta_age, mod = "mean_age",
 
 if (save_plots) dev.off()
 
+summary(meta_age)
+
 ```
 
 ## Sex
@@ -672,7 +879,7 @@ meta_sex <- rma(yi = theta, sei = theta.se, mods = ~ female, method = "REML", da
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_sex, mod = "female",
         transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
-        xlab = "% of validation population female",
+        xlab = "% of study population female",
         ylab = "C-Statistic",
         pi = TRUE,                # add prediction interval band alongside the CI
         shade = TRUE,             # shaded CI region
@@ -681,6 +888,8 @@ regplot(meta_sex, mod = "female",
         bty = "l", las = 1)
 
 if (save_plots) dev.off()
+
+summary(meta_sex)
 
 ```
 
@@ -710,6 +919,8 @@ regplot(meta_items, mod = "no_items",
         bty = "l", las = 1)
 
 if (save_plots) dev.off()
+
+summary(meta_items)
 ```
 
 ## Study Year by Model
@@ -748,7 +959,7 @@ fits <- lapply(names(groups), function(g) {
  if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
   regplot(res, mod = "year",
           transf = plogis,
-          xlab = "Year of Model Validation",
+          xlab = "Year of Study",
           ylab = "C-Statistic",
           main = paste0(g, " (k = ", res$k, ")"),
           pi = TRUE, shade = TRUE,
@@ -759,6 +970,8 @@ fits <- lapply(names(groups), function(g) {
 })
 names(fits) <- names(groups)
 ```
+
+# Study Year for All models
 
 ``` {r}
 fit <- valmeta(cstat = AUC, cstat.cilb = lower_ci, cstat.ciub = upper_ci, N=n, slab=author, data=fulldat)
@@ -775,13 +988,16 @@ fname <- file.path("plots", paste0("metareg_date_all.png"))
 ### bubble plot, back-transformed to the original c-statistic scale
 regplot(meta_year, mod = "year",
         transf = plogis,          # back-transform logit -> c-statistic; use exp() if measure="OE"
-        xlab = "Year of Model Validation",
+        xlab = "Year of Study",
         ylab = "C-Statistic",
         pi = TRUE,                # add prediction interval band alongside the CI
         shade = TRUE,             # shaded CI region
        # label = TRUE,             # label individual study bubbles
        # legend = TRUE,
+        main = paste0("All Models (k = ", fit$numstudies, ")") ,
         bty = "l", las = 1)
 
 if (save_plots) dev.off()
+
+summary(meta_year)
 ```
