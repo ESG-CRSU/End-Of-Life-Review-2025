@@ -89,7 +89,7 @@ model_forest <- function(res, dat_m, title, xlim = c(-0.5, 1.7)) {
 
   metafor::forest(x = d$est, ci.lb = d$lb, ci.ub = d$ub,
                   slab = d$slab, rows = n_st:1,
-                  pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
+                  pch = 18, psize = 1.5, at = c(0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0),
                   xlim = xlim, ylim = c(-1, n_st + 3),
                   xlab = "C-Statistic", refline = 0.5,
                   cex = 0.9, cex.lab = 1, cex.axis = 0.9,

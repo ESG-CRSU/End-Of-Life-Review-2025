@@ -79,7 +79,7 @@ pi.ub <- sapply(res.list, function(x) x$pi.ub)
 k     <- sapply(res.list, function(x) x$numstudies)
 
 n <- length(res.list)
-slabs <- paste0(names(res.list), " (k = ", k, ")")
+slabs <- paste0(names(res.list), " (n = ", k, ")")
 
 ### make sure the x-axis is wide enough for the (wider) prediction intervals
 xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
@@ -102,7 +102,7 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(-0.5,1.7), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Type of Study (k = no. studies)")
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Type of Study (n = no. studies)")
 
 
 
@@ -114,7 +114,7 @@ segments(pi.lb, rows, pi.ub, rows, lty = "dotted", lwd = 1.3)
 points(m$est, 0, pch = 18, cex = 1.5)
 segments(m$ci.lb, 0, m$ci.ub, 0)
 segments(m$pi.lb, 0, m$pi.ub, 0, lty = "dotted", lwd = 1.3)
-text(par("usr")[1], 0, paste0("All studies (k = ", m$numstudies, ")"), pos = 4, cex = 0.9)
+text(par("usr")[1], 0, paste0("All studies (n = ", m$numstudies, ")"), pos = 4, cex = 0.9)
 arrows(m$ci.lb, 0, m$ci.ub, 0, angle = 90, code = 3, length = 0.03)
 text(par("usr")[2], 0,
      sprintf("%.2f [%.2f, %.2f]", m$est, m$ci.lb, m$ci.ub),
@@ -158,7 +158,7 @@ pi.ub <- sapply(res.list, function(x) x$pi.ub)
 k     <- sapply(res.list, function(x) x$numstudies)
 
 n <- length(res.list)
-slabs <- paste0(names(res.list), " (k = ", k, ")")
+slabs <- paste0(names(res.list), " (n = ", k, ")")
 
 ### make sure the x-axis is wide enough for the (wider) prediction intervals
 xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
@@ -181,7 +181,7 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(-0.5,1.7), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Type of Study (k = no. studies)")
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Type of Study (n = no. studies)")
 
 
 
@@ -193,7 +193,7 @@ segments(pi.lb, rows, pi.ub, rows, lty = "dotted", lwd = 1.3)
 points(s$est, 0, pch = 18, cex = 1.5)
 segments(s$ci.lb, 0, s$ci.ub, 0)
 segments(s$pi.lb, 0, s$pi.ub, 0, lty = "dotted", lwd = 1.3)
-text(par("usr")[1], 0, paste0("All studies (k = ", s$numstudies, ")"), pos = 4, cex = 0.9)
+text(par("usr")[1], 0, paste0("All studies (n = ", s$numstudies, ")"), pos = 4, cex = 0.9)
 arrows(s$ci.lb, 0, s$ci.ub, 0, angle = 90, code = 3, length = 0.03)
 text(par("usr")[2], 0,
      sprintf("%.2f [%.2f, %.2f]", s$est, s$ci.lb, s$ci.ub),
@@ -213,7 +213,7 @@ title("Forest Plot of C-Statistics for all Prognostic Models\n Exclusively at 6 
 if (save_plots) dev.off()
 ```
 
-# Funnel plot
+# age Funnel plot
 
 ``` {r funnel}
 
@@ -237,10 +237,13 @@ fat_test
 
  if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
 
-plot(fat_test, xlab="Logit C-Statistic") +
+  p <- plot(fat_test, xlab = "Logit C-Statistic")
+
+# keep only the point layer (drops the fitted line and shaded band)
+p$layers <- Filter(function(l) inherits(l$geom, "GeomPoint"), p$layers)
+
+p +
   coord_cartesian(xlim = xl, ylim = yl) +
- # geom_text(data = ds, aes(x = fat_test$model$data$y, y = fat_test$model$data$x, label = age),
- #           hjust = -0.15, size = 3) +
   theme_bw()
 
 if (save_plots) dev.off()
@@ -273,7 +276,7 @@ pd <- data.frame(
   n     = used$n.total
 )
 
-  fname <- file.path("plots", paste0("funnel_adjusted.png"))
+  fname <- file.path("plots", paste0("funnel_adjusted_age.png"))
 
  if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
 
@@ -287,6 +290,65 @@ ggplot(pd, aes(x = resid, y = n)) +
 
 if (save_plots) dev.off()
 ```
+## no items funnel plot
+
+``` {r funnel2}
+
+library(ggplot2)
+
+ds <- m$data
+ds$items <- fulldat$no_items
+ds$n.total <- fulldat$n
+
+ds$label <- ds$items
+ds$label[is.na(ds$label)] <- "NA"
+
+xl <- range(ds$theta) + c(-0.2, 0.2)    # shared limits so the two plots line up
+yl <- range(ds$n.total)
+
+
+
+# meta-regression with age as a moderator (logit c-statistic scale)
+reg <- rma(yi = theta, sei = theta.se, mods = ~ items, data = ds, ni = n.total,
+           slab = label, method = "REML", test = "knha")
+
+
+
+
+
+
+
+# item-adjusted asymmetry test, using sample size as predictor
+# (analogous to M-FIV, with age in the model as well)
+regtest(reg, predictor = "ni", ni = ds$n.total)
+
+# funnel plot of the residuals, i.e. adjusted for no items
+
+used <- ds[reg$not.na, ]          # studies actually in the model (those with non-missing age)
+rs   <- rstandard(reg)            # data frame: resid, se, z
+
+pd <- data.frame(
+  study = used$label,
+  resid = rs$resid,               # age-adjusted residual (logit scale)
+  z     = rs$z,                   # standardized residual
+  n     = used$n.total
+)
+
+  fname <- file.path("plots", paste0("funnel_adjusted_items.png"))
+
+ if (save_plots) png(fname, width = 2000, height = 1600, res = 300)
+
+ggplot(pd, aes(x = resid, y = n)) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_point() +
+  # geom_text(data = pd, aes(label = study),
+  #           hjust = -0.15, size = 3) +
+  labs(x = "item-adjusted residual (Logit C-statistic)", y = "Sample size") +
+  theme_bw()
+
+if (save_plots) dev.off()
+```
+
 
 ## Setting
 
@@ -309,7 +371,7 @@ pi.ub <- sapply(res.list, function(x) x$pi.ub)
 k     <- sapply(res.list, function(x) x$numstudies)
 
 n <- length(res.list)
-slabs <- paste0(names(res.list), " (k = ", k, ")")
+slabs <- paste0(names(res.list), " (n = ", k, ")")
 
 ### make sure the x-axis is wide enough for the (wider) prediction intervals
 xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
@@ -332,7 +394,7 @@ par(mar = c(4, 4, 2, 2))
 metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Clinical Setting (k = no. studies)")
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Clinical Setting (n = no. studies)")
 
 
 
@@ -375,7 +437,7 @@ pi.ub <- sapply(res.list, function(x) x$pi.ub)
 k     <- sapply(res.list, function(x) x$numstudies)
 
 n <- length(res.list)
-slabs <- paste0(names(res.list), " (k = ", k, ")")
+slabs <- paste0(names(res.list), " (n = ", k, ")")
 
 ### make sure the x-axis is wide enough for the (wider) prediction intervals
 xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
@@ -398,7 +460,7 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Clinical Setting (k = no. studies)")
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Clinical Setting (n = no. studies)")
 
 ### add prediction intervals as dotted whiskers around each diamond
 rows <- n:1   # forest() plots the first element at the top
@@ -439,7 +501,7 @@ pi.ub <- sapply(res.list, function(x) x$pi.ub)
 k     <- sapply(res.list, function(x) x$numstudies)
 
 n <- length(res.list)
-slabs <- paste0(names(res.list), " (k = ", k, ")")
+slabs <- paste0(names(res.list), " (n = ", k, ")")
 
 ### make sure the x-axis is wide enough for the (wider) prediction intervals
 xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
@@ -460,9 +522,9 @@ xlim <- xlim + c(-1, 1) * 0.05 * diff(xlim)
 par(mar = c(4, 4, 2, 2))
 
 metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
-       slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
-       xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
+       slab = slabs, pch = 18, psize = 1.5, at = c(0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+       xlim = c(-0.2,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (n = no. studies)")
 
 
 
@@ -536,7 +598,7 @@ pi.ub <- sapply(res.list, function(x) x$pi.ub)
 k     <- sapply(res.list, function(x) x$numstudies)
 
 n <- length(res.list)
-slabs <- paste0(names(res.list), " (k = ", k, ")")
+slabs <- paste0(names(res.list), " (n = ", k, ")")
 
 ### make sure the x-axis is wide enough for the (wider) prediction intervals
 xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
@@ -559,7 +621,7 @@ par(mar = c(4, 4, 2, 2))
 metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition (k = no. studies)")
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition (n = no. studies)")
 
 
 
@@ -610,10 +672,7 @@ cond_map <- unique(fulldat[, c("condition2", "condition_group")])
 stopifnot(!anyDuplicated(cond_map$condition2))   # each condition in exactly one group
 cond$group <- cond_map$condition_group[match(cond$name, cond_map$condition2)]
 
-# --- 2. YOUR ORDER: edit these ---------------------------------------------
-group_order <- c("Cancer", "Organ Failure", "Neurodegenerative disease")   # top to bottom; use your real labels
-# optional: also fix the order of conditions within groups (otherwise alphabetical)
-# cond_order <- c("Condition 1", "Condition 2", ...)
+group_order <- c("Cancer", "Organ Failure", "Neurodegenerative disease", "Mixed")
 ```
 
 ```{r}
@@ -621,7 +680,7 @@ group_order <- c("Cancer", "Organ Failure", "Neurodegenerative disease")   # top
 #| fig-height: !expr 1.5 + 0.25 * (nrow(cond) + 3 * length(group_order))
 
 plot_combined <- function() {
-  xlim <- c(-0.5, 1.5); alim <- c(0.4, 1)
+  xlim <- c(-0.5, 1.5); alim <- c(0.3, 1)
 
   # row layout, top to bottom: header, conditions, pooled row, blank
   nc    <- sapply(group_order, function(g) sum(cond$group == g))
@@ -645,11 +704,11 @@ plot_combined <- function() {
 
   par(mar = c(4, 1, 2, 1))
   metafor::forest(x = cd$est, ci.lb = cd$ci.lb, ci.ub = cd$ci.ub,
-         slab = paste0("   ", cd$name, " (k = ", cd$k, ")"),
+         slab = paste0("   ", cd$name, " (n = ", cd$k, ")"),
          rows = cond_rows, ylim = c(0, total + 3),
-         xlim = xlim, alim = alim, at = seq(0.4, 1, by = 0.1),
+         xlim = xlim, alim = alim, at = seq(0.3, 1, by = 0.1),
          refline = 0.5, pch = 15, psize = 1, cex = 0.85,
-         xlab = "C-Statistic", header = "Condition (k = no. studies)")
+         xlab = "C-Statistic", header = "Condition (n = no. studies)")
   segments(cd$pi.lb, cond_rows, cd$pi.ub, cond_rows, lty = "dotted", lwd = 1.3)
 
   # group headers and pooled diamonds
@@ -657,7 +716,7 @@ plot_combined <- function() {
   text(xlim[1], hdr_rows, group_order, pos = 4, font = 2, cex = 0.9)
   metafor::addpoly(x = gd$est, ci.lb = gd$ci.lb, ci.ub = gd$ci.ub,
          rows = pooled_rows, cex = 0.85,
-         mlab = paste0("Pooled: ", group_order, " (k = ", gd$k, ")"))
+         mlab = paste0("Pooled: ", group_order, " (n = ", gd$k, ")"))
   segments(gd$pi.lb, pooled_rows, gd$pi.ub, pooled_rows, lty = "dotted", lwd = 1.3)
 
   legend("bottomright",
@@ -722,7 +781,7 @@ pi.ub <- sapply(res.list, function(x) x$pi.ub)
 k     <- sapply(res.list, function(x) x$numstudies)
 
 n <- length(res.list)
-slabs <- paste0(names(res.list), " (k = ", k, ")")
+slabs <- paste0(names(res.list), " (n = ", k, ")")
 
 ### make sure the x-axis is wide enough for the (wider) prediction intervals
 xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
@@ -745,7 +804,7 @@ par(mar = c(4, 4, 2, 2))
 metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Continent (k = no. studies)")
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Continent (n = no. studies)")
 
 
 
@@ -784,7 +843,7 @@ pi.ub <- sapply(res.list, function(x) x$pi.ub)
 k     <- sapply(res.list, function(x) x$numstudies)
 
 n <- length(res.list)
-slabs <- paste0(names(res.list), " (k = ", k, ")")
+slabs <- paste0(names(res.list), " (n = ", k, ")")
 
 ### make sure the x-axis is wide enough for the (wider) prediction intervals
 xlim <- range(c(pi.lb, pi.ub), na.rm = TRUE)
@@ -807,7 +866,7 @@ par(mar = c(4, 4, 2, 2))
 metafor::forest(x = est, ci.lb = ci.lb, ci.ub = ci.ub,
        slab = slabs, pch = 18, psize = 1.5, at = c(0.5, 0.6, 0.7, 0.8, 0.9),
        xlim = c(0.1,1.2), ylim = c(-1,n+3), xlab = "C-Statistic", refline = 0.5,
-       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (k = no. studies)")
+       cex = 0.9, cex.lab = 1, cex.axis = 0.9, header = "Condition Group (n = no. studies)")
 
 
 
@@ -852,6 +911,7 @@ regplot(meta_age, mod = "mean_age",
         ylab = "C-Statistic",
         pi = TRUE,                # add prediction interval band alongside the CI
         shade = TRUE,             # shaded CI region
+        main = paste0("Meta-Regression of Mean Age of Study Population (n = ", meta_age$k, ")"),
        # label = TRUE,             # label individual study bubbles
        # legend = TRUE,
         bty = "l", las = 1)
@@ -883,6 +943,7 @@ regplot(meta_sex, mod = "female",
         ylab = "C-Statistic",
         pi = TRUE,                # add prediction interval band alongside the CI
         shade = TRUE,             # shaded CI region
+        main = paste0("Meta-Regression of % Study Population Female (n = ", meta_sex$k, ")"),
        # label = TRUE,             # label individual study bubbles
        # legend = TRUE,
         bty = "l", las = 1)
@@ -914,6 +975,7 @@ regplot(meta_items, mod = "no_items",
         ylab = "C-Statistic",
         pi = TRUE,                # add prediction interval band alongside the CI
         shade = TRUE,             # shaded CI region
+        main = paste0("Meta-Regression of No. Items in Model (n = ", meta_items$k, ")"),
        # label = TRUE,             # label individual study bubbles
        # legend = TRUE,
         bty = "l", las = 1)
@@ -961,7 +1023,7 @@ fits <- lapply(names(groups), function(g) {
           transf = plogis,
           xlab = "Year of Study",
           ylab = "C-Statistic",
-          main = paste0(g, " (k = ", res$k, ")"),
+          main = paste0(g, " (n = ", res$k, ")"),
           pi = TRUE, shade = TRUE,
           bty = "l", las = 1)
  if (save_plots) dev.off()
@@ -994,7 +1056,7 @@ regplot(meta_year, mod = "year",
         shade = TRUE,             # shaded CI region
        # label = TRUE,             # label individual study bubbles
        # legend = TRUE,
-        main = paste0("All Models (k = ", fit$numstudies, ")") ,
+        main = paste0("Meta-Regression of Study Year (n = ", meta_year$k, ")") ,
         bty = "l", las = 1)
 
 if (save_plots) dev.off()
